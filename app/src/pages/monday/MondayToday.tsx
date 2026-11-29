@@ -51,6 +51,7 @@ export function MondayToday() {
           <div className="row gap">
             <Link className="btn" to="/lundi/plan">Plan</Link>
             <Link className="btn ghost" to="/lundi/import">Importer</Link>
+            <Link className="btn ghost" to="/imports">Sources</Link>
           </div>
         </div>
       )}

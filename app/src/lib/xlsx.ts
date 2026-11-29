@@ -46,7 +46,12 @@ export function writeXlsx(sheets: XSheet[]): Uint8Array {
 
 /** Fait télécharger le fichier (ordinateur) ou l'ouvre dans l'aperçu / Fichiers (iPad, iPhone) */
 export function downloadXlsx(name: string, data: Uint8Array) {
-  const url = URL.createObjectURL(new Blob([data as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
+  downloadFile(name, new Blob([data as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
+}
+
+/** Téléchargement d'un fichier (sur iPad : aperçu, puis Partager → Enregistrer dans Fichiers) */
+export function downloadFile(name: string, blob: Blob) {
+  const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
   a.download = name

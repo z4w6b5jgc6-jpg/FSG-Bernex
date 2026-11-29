@@ -100,6 +100,7 @@ export function Planning() {
         <Link to="/planning/athletes" className="row-item"><span className="row-main">Qui fait quoi<small>Ajouter ou retirer un athlète d’une série</small></span><span className="chev" aria-hidden>›</span></Link>
         <Link to="/seances/import" className="row-item"><span className="row-main">Importer un plan Excel / Word</span><span className="chev" aria-hidden>›</span></Link>
         <Link to="/planning/export" className="row-item"><span className="row-main">Exporter en Excel</span><span className="chev" aria-hidden>›</span></Link>
+        <Link to="/imports" className="row-item"><span className="row-main">Sources importées<small>Fichiers Word et Excel d’origine à retélécharger</small></span><span className="chev" aria-hidden>›</span></Link>
       </div>
       {form && <AssignmentForm initial={form} onClose={closeForm} />}
     </div>

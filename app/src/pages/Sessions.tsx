@@ -48,6 +48,7 @@ export function Sessions() {
         <div className="row gap wrap">
           <Link className="btn" to="/exercices">Exercices</Link>
           <Link className="btn" to="/seances/import">Importer</Link>
+          <Link className="btn" to="/imports">Sources importées</Link>
           <button className="btn primary" disabled={busy} onClick={() => create()}>+ Séance</button>
         </div>
       </div>

@@ -211,7 +211,13 @@ export interface SessionNote { id: string; session_id: string; text: string }
 
 export interface ExerciseSet { index:number; reps:number|null; load_kg:number|null; result:string; done:boolean }
 export interface ExerciseLog { id:string; assignment_id:string; athlete_id:string; item_id:string; item_name?:string; sets:ExerciseSet[]; updated_at?:string }
-export interface ImportHistory { id:string; filename:string; source_text:string; imported_count:number; updated_count:number; created_at?:string }
+export interface ImportHistory {
+  id: string; filename: string; source_text: string; imported_count: number; updated_count: number; created_at?: string
+  /** fichier d'origine conservé (chemin dans l'espace de stockage du club), absent pour les imports anciens ou le texte collé */
+  file_path?: string | null; file_type?: string; file_size?: number | null
+  /** 'seances' : Importer des séances ; 'lundi' : plan à temps cibles */
+  kind?: 'seances' | 'lundi'
+}
 export interface EvidenceRecord { id:string; paper:import('./lib/research').ResearchPaper; review_note:string; reviewed:boolean; created_at?:string }
 export interface Attendance {
   id: string; assignment_id: string; athlete_id: string
