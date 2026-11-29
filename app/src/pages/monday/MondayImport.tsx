@@ -11,6 +11,8 @@ import { markOf, planDrafts, readPlanFile, subgroupLabel, type PlanAthleteIn, ty
 import { isFlyTest, isVmaTest, planOf, planSessions, recordsByDistance } from '../../lib/targets'
 import { planFromWorkbook } from '../../lib/mondayExcel'
 import { noteOf, saveNote } from '../../lib/notes'
+import { recordImport } from '../../lib/importArchive'
+import { sheetText } from '../../lib/smartImport'
 import type { Cell } from '../../lib/importResults'
 import type { Athlete, Session, TestDef } from '../../types'
 import { errorMessage, fullName, todayISO } from '../../lib/utils'
@@ -37,6 +39,8 @@ export function MondayImport() {
   const { athletes, sessions, assignments, tests, test_results, records, groups, session_notes, save, saveMany, removeMany, reload } = useData()
   const nav = useNavigate()
   const [file, setFile] = useState<PlanFile | null>(null)
+  // fichier d'origine et texte lu, gardés dans « Sources importées »
+  const [source, setSource] = useState<{ file: File; text: string } | null>(null)
   const [rows, setRows] = useState<Row[]>([])
   const [err, setErr] = useState<string | null>(null)
   const [busy, setBusy] = useState('')
@@ -54,7 +58,12 @@ export function MondayImport() {
         const found = planFromWorkbook(sheets.map((x) => ({ name: x.sheet, rows: x.data as Cell[][] })))
         if (!found) throw new Error('Je n’ai pas trouvé l’onglet du plan (colonnes Date, Cycle, Objectif, Échauffement et une colonne par sous-groupe).')
         d = found
-      } else d = readPlanFile(await f.text())
+        setSource({ file: f, text: sheets.map((x) => sheetText({ name: x.sheet, rows: x.data as Cell[][] })).join('\n') })
+      } else {
+        const text = await f.text()
+        d = readPlanFile(text)
+        setSource({ file: f, text })
+      }
       const taken = new Set<string>()
       setRows(d.athletes.map((a) => {
         const [first, ...last] = a.nom.trim().split(/\s+/)
@@ -192,6 +201,7 @@ export function MondayImport() {
         const p = planOf(s)!
         return { session_id: s.id, date: p.date, time, location: defaultLocation(p.date), group_id: null, athlete_ids: athleteIds(p.subgroup), note: '' }
       }))
+      if (source) await recordImport(save, { file: source.file, filename: source.file.name, sourceText: source.text, imported: fresh.length, updated: updates.length, kind: 'lundi' })
       await reload()
       nav('/lundi')
     } catch (e) {

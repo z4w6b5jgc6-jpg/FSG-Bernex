@@ -17,6 +17,7 @@ import {plannedMatch,plannedCandidates,inventorySignature,libraryMatch,contentOf
 import {confirmedStrengthCircuit} from '../data/strengthCircuit'
 import {SessionIllustrations} from '../components/SessionIllustrations'
 import { noteOf, saveNote, splitRemarks } from '../lib/notes'
+import { recordImport } from '../lib/importArchive'
 import { sheetText,looksLikePlan,extractTargets } from '../lib/smartImport'
 import { planOf, targetLabel } from '../lib/targets'
 import type { Assignment, Block, Session, SessionIllustration } from '../types'
@@ -44,6 +45,8 @@ export function ImportSessions() {
   const [paste, setPaste] = useState('')
   const [sourceText,setSourceText]=useState('')
   const [filename,setFilename]=useState('Texte collé')
+  // fichier d'origine, conservé dans « Sources importées » au moment de l'import
+  const [sourceFile,setSourceFile]=useState<File|null>(null)
   const [commonBlocks,setCommonBlocks]=useState<Block[]>([])
   const [circuit,setCircuit]=useState('confirmed')
   const [mediaWarnings,setMediaWarnings]=useState<string[]>([])
@@ -103,7 +106,7 @@ export function ImportSessions() {
     const request=++fileRequest.current
     setErr(null)
     setSkipped([]);setRows(null);setSourceText('');setCommonBlocks([]);setMediaWarnings([]);setReviewed(false);setPlan(false);setRefresh(false)
-    setFilename(file.name)
+    setFilename(file.name);setSourceFile(file)
     if(file.size>5*1024*1024)return setErr('Le fichier dépasse 5 Mo. Extrais les feuilles ou pages du programme utiles avant import.')
     try {
       if (/\.docx$/i.test(file.name)) { const data=await file.arrayBuffer();if(request!==fileRequest.current)return;const content=docxContent(data);setMediaWarnings(content.warnings);setSourceText(content.lines.join('\n'));const found=parseSessions(docxTables(data))??parsePlanGrid(docxTables(data),base);if(found?.length){if(Object.keys(content.images).length)setMediaWarnings([...content.warnings,'Illustrations d’un tableau Word à rattacher manuellement : elles ne sont pas associées automatiquement à une ligne.']);return show(found)}const name=base==='Séance'?file.name.match(/longueur|sprint|demi.fond|lancers|haies/i)?.[0]:undefined;const titleBase=name?name.charAt(0).toUpperCase()+name.slice(1):base;if(name)setBase(titleBase);return fromText(content.lines,content.images,titleBase) }
@@ -209,7 +212,7 @@ export function ImportSessions() {
         }
         await saveMany('assignments', rows)
       }
-      await save('import_history',{filename,source_text:sourceText.slice(0,250000),imported_count:fresh.length,updated_count:toRefresh.length})
+      await recordImport(save,{file:sourceFile,filename,sourceText,imported:fresh.length,updated:toRefresh.length,kind:'seances'})
       await reload()
       nav(plan && canPlan ? '/planning' : '/seances')
     } catch (e) {
@@ -237,7 +240,7 @@ export function ImportSessions() {
           <summary className="small">…ou coller le texte</summary>
           <div className="form">
             <textarea rows={8} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={'Mercredi 28 octobre 2026\nÉchauffement 4 tours et stretching 20 min\nÉducatifs :\nTalon-fesses 4 x 30m\nSkipping 4 x 30m\nRetour au calme : stretching'} />
-            <button className="btn small" disabled={!paste.trim()} onClick={() => { setErr(null);setRows(null);setCommonBlocks([]);setMediaWarnings([]);setReviewed(false);setFilename('Texte collé');fileRequest.current++;fromText(paste.split(/\r?\n/)) }}>Analyser</button>
+            <button className="btn small" disabled={!paste.trim()} onClick={() => { setErr(null);setRows(null);setCommonBlocks([]);setMediaWarnings([]);setReviewed(false);setFilename('Texte collé');setSourceFile(null);fileRequest.current++;fromText(paste.split(/\r?\n/)) }}>Analyser</button>
           </div>
         </details>
         <button type="button" className="btn small" onClick={() => { try { downloadXlsx('modele-seances.xlsx', sessionTemplate()) } catch (e) { setErr('Téléchargement impossible : '+errorMessage(e)) } }}>Télécharger le modèle Excel</button>

@@ -375,6 +375,19 @@ export function createDemoApi(): Api {
     // Notifications : pas disponibles en démo
     async retentionPreview(){return {wellness:0,feedback_health:0,messages:0,exercise_logs:0,athlete_notes:0}},
     async purgeRetention(){throw new Error('La purge de démonstration ne supprime aucune donnée.')},
+    // Démo : le fichier d'origine est gardé dans ce navigateur (petits fichiers seulement)
+    async archiveImport(file) {
+      if (file.size > 1_500_000) throw new Error('En démo, seuls les fichiers de moins de 1,5 Mo sont conservés.')
+      const data = await new Promise<string>((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => ko(r.error); r.readAsDataURL(file) })
+      const path = `demo/${Date.now()}-${file.name}`
+      localStorage.setItem('athle-demo-file:' + path, data)
+      return path
+    },
+    async downloadImport(path) {
+      const data = localStorage.getItem('athle-demo-file:' + path)
+      if (!data) throw new Error('Fichier d’origine introuvable sur cet appareil.')
+      return (await fetch(data)).blob()
+    },
     async pushKey() { return null },
     async savePush() {},
     async removePush() {},
@@ -415,7 +428,7 @@ function defaults(table: TableName): Record<string, unknown> {
   switch (table) {
     case 'groups': return { color: '#2563eb' }
     case 'exercise_logs': return { sets: [] }
-    case 'import_history': return { filename:'',source_text:'',imported_count:0,updated_count:0 }
+    case 'import_history': return { filename:'',source_text:'',imported_count:0,updated_count:0,file_path:null,file_type:'',file_size:null,kind:'seances' }
     case 'evidence_library': return { paper: {}, review_note: '', reviewed: false }
     case 'attendance': return { status: 'present' }
     case 'session_adjustments': return { content: {}, rationale: '', source_ids: [] }

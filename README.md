@@ -73,6 +73,8 @@ La connexion à Supabase est définie dans [`app/.env.production`](app/.env.prod
 
 Mise à jour de la base après une nouvelle version : ouvrir **`<adresse du site>/#/base`**, copier le script et l'exécuter dans le *SQL Editor* de Supabase.
 
+> **Sources importées (novembre 2026)** : exécuter aussi le script **« 5 · Sources importées »** de la page `/#/base`. Il crée l'espace de stockage privé où l'app garde le fichier d'origine (Word, Excel) de chaque import, à retélécharger depuis **Planning → Sources importées**.
+>
 > **Mise à jour de sécurité (novembre 2026)** : sur un projet existant, exécuter le script **« 4 · Correctifs de sécurité »** de la page `/#/base` (rejouable). Vérifier aussi dans Supabase, *Authentication → Sign In / Providers → Email*, que **« Confirm email »** est activé. L'assistant IA est limité à 100 demandes par jour et par entraîneur (300 par club).
 
 ### 3. Créer son compte entraîneur

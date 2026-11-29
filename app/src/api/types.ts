@@ -53,6 +53,10 @@ export interface Api {
 
   // Notifications sur le téléphone (Web Push, sans contenu : seulement « nouveau message »)
   /** clé publique du serveur, null si les notifications ne sont pas configurées */
+  /** Conserve le fichier d'origine d'un import (Word, Excel…) ; renvoie son chemin dans l'espace de stockage du club */
+  archiveImport(file: File): Promise<string>
+  /** Retélécharge un fichier d'origine conservé */
+  downloadImport(path: string): Promise<Blob>
   pushKey(): Promise<string | null>
   /** auth : clé secrète de l'abonnement (prouve que l'appareil appartient bien à ce navigateur) */
   savePush(endpoint: string, auth: string): Promise<void>

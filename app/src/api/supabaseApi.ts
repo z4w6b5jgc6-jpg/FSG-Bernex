@@ -170,6 +170,21 @@ export function createSupabaseApi(url: string, key: string): Api {
     },
     async retentionPreview(){return check(await sb.rpc('retention_preview')) as Record<string,number>},
     async purgeRetention(expected){return check(await sb.rpc('purge_expired_followup',{p_expected:expected})) as Record<string,number>},
+    async archiveImport(file) {
+      const club = check(await sb.rpc('my_club')) as string | null
+      if (!club) throw new Error('Réservé aux entraîneurs.')
+      // Nom de stockage sans accents ni espaces ; le nom d'origine reste dans l'historique
+      const safe = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80)
+      const path = `${club}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}-${safe}`
+      const { error } = await sb.storage.from('imports').upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false })
+      if (error) throw new Error(/bucket/i.test(error.message) ? 'Espace de stockage absent : lance le script 5 sur la page /#/base.' : error.message)
+      return path
+    },
+    async downloadImport(path) {
+      const { data, error } = await sb.storage.from('imports').download(path)
+      if (error || !data) throw new Error('Fichier d’origine introuvable dans l’espace de stockage.')
+      return data
+    },
     async pushKey() {
       const res = await fetch('/api/push-key').catch(() => null)
       const out = res?.ok ? await res.json().catch(() => null) : null
