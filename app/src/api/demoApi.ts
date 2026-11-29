@@ -271,9 +271,16 @@ export function createDemoApi(): Api {
       db.athletes = db.athletes.filter((a) => a.id !== fromId)
       persist(db)
     },
-    async chat(messages, s) {
-      if(!s)throw new Error('Choisis une séance.')
-      return delay(JSON.stringify({resume:'Démonstration uniquement, sans appel IA. Ta demande : '+(messages.at(-1)?.content??''),suggestions:[]}))
+    // Démo : aucune IA n'est appelée ; réponse d'exemple affichée progressivement, avec une séance applicable
+    async chat(request, onText) {
+      const q = request.messages.at(-1)?.content ?? ''
+      const reply = `**Démonstration, sans appel à l’IA.** Ta demande : « ${q.slice(0, 160)} ».\n\nExemple de proposition :\n- échauffement progressif puis éducatifs ;\n- vitesse courte sur athlètes frais, récupérations complètes ;\n- retour au calme.\n\n\`\`\`seance\n${JSON.stringify({ title: request.session?.title ? request.session.title + ' (version proposée)' : 'Vitesse – séance d’exemple', objective: 'Accélération et mise en action', focus: 'Sprint', duration_min: 90, blocks: [
+        { title: 'Échauffement', items: [{ name: 'Footing', duration: '12 min', intensity: 'très facile' }, { name: 'Gammes', sets: '2', distance: '30 m' }] },
+        { title: 'Corps de séance', items: [{ name: 'Départs debout', sets: '6', distance: '30 m', intensity: '95 %', recovery: '3 min' }, { name: 'Sprint lancé', sets: '3', distance: '60 m', intensity: '90 %', recovery: '5 min' }] },
+        { title: 'Retour au calme', items: [{ name: 'Footing', duration: '8 min' }, { name: 'Étirements', duration: '10 min' }] }] })}\n\`\`\``
+      let shown = ''
+      for (const word of reply.split(/(?<= )/)) { shown += word; onText?.(shown); await new Promise((r) => setTimeout(r, 4)) }
+      return reply
     },
     async readPlan() {
       throw new Error('La lecture intelligente n’est pas disponible en démo.')

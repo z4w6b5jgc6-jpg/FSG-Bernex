@@ -34,7 +34,8 @@ export interface Api {
   /** Lecture intelligente d'un morceau de plan (noms déjà masqués) */
   readPlan(texte: string): Promise<import('../lib/smartImport').RawSeance[]>
   /** Conversation avec l'assistant (noms déjà masqués), éventuellement à propos d'une séance */
-  chat(messages: ChatMessage[], session?: Pick<Session, 'title' | 'objective' | 'focus' | 'duration_min' | 'blocks'> | null, library?: import('../lib/aiLibrary').LibraryRef[], groupe?: string): Promise<string>
+  /** Assistant IA : réponse complète ; onText reçoit le texte au fil de l'eau (affichage progressif) */
+  chat(request: ChatRequest, onText?: (text: string) => void): Promise<string>
   /** Relie une inscription (from) au profil créé par l'entraîneur (into) et supprime le doublon */
   mergeAthletes(fromId: string, intoId: string): Promise<void>
 
@@ -69,4 +70,13 @@ export interface Api {
   removePush(endpoint: string): Promise<void>
   /** prévient les destinataires d'un message ou d'un retour qu'on vient d'écrire (sans erreur si indisponible) */
   notify(kind: 'message' | 'feedback' | 'test', id?: string): Promise<void>
+}
+
+/** Demande à l'assistant : discussion, séance jointe (sans noms), contexte anonyme du groupe */
+export interface ChatRequest {
+  messages: ChatMessage[]
+  session?: Pick<Session, 'title' | 'objective' | 'focus' | 'duration_min' | 'blocks'> | null
+  library?: import('../lib/aiLibrary').LibraryRef[]
+  groupe?: string
+  contexte?: string
 }

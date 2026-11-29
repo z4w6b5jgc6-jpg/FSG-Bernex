@@ -8,11 +8,10 @@
     "build": "tsc -b && vite build && node scripts/build-connected.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node tests/season.test.mjs && node tests/features.test.mjs && node tests/cycles.test.mjs && node tests/import.test.mjs && node tests/weekly.test.mjs && node tests/planning.test.mjs && node tests/cockpit.test.mjs && node tests/history.test.mjs && node tests/programs.test.mjs && node tests/database.test.mjs && node tests/database-upgrade.test.mjs && node tests/worker.test.mjs && node tests/library.test.mjs && node tests/dynamics.test.mjs && node tests/content-periodization.test.mjs && node tests/overview-periodization.test.mjs && node tests/weekly-dynamics.test.mjs && node tests/import-format.test.mjs && node tests/session-ai.test.mjs && node tests/ai-library.test.mjs && node tests/audit.test.mjs && node tests/imports-archive.test.mjs && node tests/usage.test.mjs",
+    "test": "node tests/season.test.mjs && node tests/features.test.mjs && node tests/cycles.test.mjs && node tests/import.test.mjs && node tests/weekly.test.mjs && node tests/planning.test.mjs && node tests/cockpit.test.mjs && node tests/history.test.mjs && node tests/programs.test.mjs && node tests/database.test.mjs && node tests/database-upgrade.test.mjs && node tests/worker.test.mjs && node tests/library.test.mjs && node tests/dynamics.test.mjs && node tests/content-periodization.test.mjs && node tests/overview-periodization.test.mjs && node tests/weekly-dynamics.test.mjs && node tests/import-format.test.mjs && node tests/session-ai.test.mjs && node tests/ai-library.test.mjs && node tests/audit.test.mjs && node tests/imports-archive.test.mjs && node tests/usage.test.mjs && node tests/assistant.test.mjs && node tests/ai-client.test.mjs",
     "build:connected": "npm run build"
   },
   "dependencies": {
-    "@mlc-ai/web-llm": "^0.2.86",
     "@supabase/supabase-js": "^2.117.3",
     "fflate": "0.8.3",
     "react": "^19.2.8",

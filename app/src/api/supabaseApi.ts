@@ -132,7 +132,26 @@ export function createSupabaseApi(url: string, key: string): Api {
       const res=await fetch('/api/research',{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${data.session?.access_token??''}`},body:JSON.stringify(options)})
       const out=await res.json();if(!res.ok)throw new Error(out.error??'Recherche indisponible');return out
     },
-    async chat(messages, session, library = [], groupe = '') { return (await assistantRequest('chat',{messages,session,library,groupe})).reply },
+    async chat(request, onText) {
+      const { data } = await sb.auth.getSession()
+      if (!data.session) throw new Error('Reconnecte-toi pour utiliser l’assistant.')
+      const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 120000)
+      try {
+        const res = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${data.session.access_token}` }, body: JSON.stringify({ ...request, stream: true }), signal: controller.signal })
+        const type = res.headers.get('content-type') ?? ''
+        if (type.includes('application/json')) { const out = await res.json(); if (!res.ok) throw new Error(out.error ?? 'Assistant indisponible.'); onText?.(out.reply); return out.reply as string }
+        if (!res.ok || !res.body || !type.includes('text/plain')) throw new Error('Le service IA ne répond pas sur cette adresse. Réessaie après le prochain déploiement.')
+        // réponse au fil de l'eau
+        const reader = res.body.getReader(), dec = new TextDecoder()
+        let text = ''
+        for (;;) { const { value, done } = await reader.read(); if (done) break; text += dec.decode(value, { stream: true }); onText?.(text) }
+        return text
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') throw new Error('L’IA ne répond pas dans le délai prévu. Réessaie.')
+        if (e instanceof TypeError) throw new Error('Connexion au service IA impossible. Vérifie le réseau.')
+        throw e
+      } finally { clearTimeout(timeout) }
+    },
     async readPlan(_texte) { return blockExternalAI() },
     async improveSession(session, library = []) { return assistantRequest('ameliorer',{session,library}) },
     async saveSettings(settings) {

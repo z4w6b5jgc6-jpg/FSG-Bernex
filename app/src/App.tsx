@@ -153,8 +153,16 @@ function CoachApp() {
         <Route path="/tests/:id" element={<TestDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <AssistantButton />
     </Shell>
   )
+}
+
+/** Assistant IA accessible depuis toutes les pages coach (sauf l'assistant et l'éditeur de séance, qui l'intègrent) */
+function AssistantButton() {
+  const { pathname } = useLocation()
+  if (pathname === '/assistant' || /^\/seances\/(?!import)[^/]+$/.test(pathname)) return null
+  return <NavLink to="/assistant" className="ai-fab" aria-label="Assistant IA"><Icon name="sparkles" /><span>Assistant</span></NavLink>
 }
 
 function AthleteApp() {

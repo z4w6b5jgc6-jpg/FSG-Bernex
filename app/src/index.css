@@ -1465,3 +1465,14 @@ i.grey, .group-dot.grey { background: color-mix(in srgb, var(--muted) 55%, var(-
 :root { --primary: var(--accent-light, #177a22); }
 :root[data-theme='dark'] { --primary: var(--accent-dark, #3fbf4d); }
 .training-journal .workout-prescription { color: var(--text); }
+
+/* Assistant IA */
+.ai-fab { position: fixed; right: 1rem; bottom: calc(5.2rem + env(safe-area-inset-bottom)); z-index: 30; display: inline-flex; align-items: center; gap: .4rem; padding: .6rem .9rem; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-weight: 650; box-shadow: 0 6px 18px rgb(15 23 42 / 25%); text-decoration: none; }
+.ai-fab:hover { text-decoration: none; filter: brightness(1.05); }
+@media (min-width: 900px) { .ai-fab { bottom: 1.5rem; } }
+.proposal-card { margin-top: .6rem; padding: .7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); display: grid; gap: .45rem; }
+.proposal-title { margin: 0; display: grid; }
+.proposal-title small { color: var(--muted); }
+.proposal-block { margin: .4rem 0; }
+.proposal-block ul { margin: .2rem 0; padding-left: 1.1rem; }
+.session-ai > summary { cursor: pointer; padding: .2rem 0; }
