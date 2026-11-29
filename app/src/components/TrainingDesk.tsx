@@ -1,4 +1,3 @@
-import {LocalAssistant} from './LocalAssistant'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useData } from '../lib/data'
@@ -48,7 +47,7 @@ export function TrainingDesk({ assignment, session }: { assignment: Assignment; 
 }
 
 function AdjustmentEditor({ athlete, assignment, session, onClose }: { athlete: Athlete; assignment: Assignment; session: Session; onClose: () => void }) {
-  const { me, wellness, feedback, assignments, session_adjustments, evidence_library, tests, test_results, records, athlete_notes, availability, competitions, save, remove } = useData()
+  const { me, wellness, feedback, assignments, session_adjustments, evidence_library, tests, test_results, athlete_notes, competitions, save, remove } = useData()
   const existing = session_adjustments.find((r) => r.assignment_id === assignment.id && r.athlete_id === athlete.id)
   const original = sessionContent(session)
   const [content, setContent] = useState<SessionContent>(() => structuredClone(existing?.content ?? original))
@@ -60,10 +59,8 @@ function AdjustmentEditor({ athlete, assignment, session, onClose }: { athlete: 
   const [busy, setBusy] = useState(false)
   const points = reviewAthlete(athlete, assignment.date, wellness, feedback, assignments, me?.settings?.season?.blocks ?? initialSeason().blocks)
   const latestTests=test_results.filter(r=>r.athlete_id===athlete.id&&r.date<=assignment.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(r=>({test:tests.find(t=>t.id===r.test_id)?.name??'Test',unit:tests.find(t=>t.id===r.test_id)?.unit??'',value:r.value,date:r.date}))
-  const recentRecords=records.filter(r=>r.athlete_id===athlete.id&&r.date<=assignment.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5)
   const privateNotes=athlete_notes.filter(n=>n.athlete_id===athlete.id&&n.created_at.slice(0,10)<=assignment.date).sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,3)
   const nextCompetitions=competitions.filter(c=>c.date>=assignment.date&&(!c.athlete_ids.length||c.athlete_ids.includes(athlete.id))).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5).map(c=>({date:c.date,name:c.name,priority:c.athlete_priorities?.[athlete.id]??c.level,events:c.entries[athlete.id]??athlete.events}))
-  const availabilityForDate=availability.filter(a=>a.athlete_id===athlete.id&&a.start_date<=assignment.date&&a.end_date>=assignment.date)
   const diff = contentDiff(original, content)
   const itemPatch = (bid: string, iid: string, patch: Partial<SessionItem>) => setContent((s) => ({ ...s, blocks: s.blocks.map((b) => b.id === bid ? { ...b, items: b.items.map((i) => i.id === iid ? { ...i, ...patch } : i) } : b) }))
   const submit = async (e: FormEvent) => {
@@ -85,7 +82,6 @@ function AdjustmentEditor({ athlete, assignment, session, onClose }: { athlete: 
     <p><b>{athlete.events}</b> · {athlete.goals || 'Objectif à préciser'}</p>
     <details><summary>Éléments à examiner avant de décider</summary>{points.map((p, i) => <p className="small" key={i}><b>{p.title}</b> — {p.detail}</p>)}</details>
     <details><summary>Tests, objectifs de compétition et notes disponibles</summary>{latestTests.map((r,i)=><p className="small" key={i}>{r.date} · {r.test} : {r.value} {r.unit}</p>)}{!latestTests.length&&<p className="small muted">Pas de test disponible avant cette séance.</p>}{nextCompetitions.map((c,i)=><p className="small" key={i}>{c.date} · {c.name} · priorité {c.priority} · {c.events}</p>)}{privateNotes.map(n=><p className="small" key={n.id}>{n.text}</p>)}</details>
-    <LocalAssistant context={{tests:latestTests,records:recentRecords,coachNotes:privateNotes.map(n=>n.text),competitions:nextCompetitions,availability:availabilityForDate,discipline:athlete.events,goal:athlete.goals,session:content,points:points.map(p=>({title:p.title,detail:p.detail})),conditions}} onChoose={(text,source)=>{setRationale(r=>[r,text].filter(Boolean).join('\n'));setSources(s=>s.includes(source)?s:[...s,source])}} />
     <Field label="Conditions de la séance"><select value={conditions} onChange={(e) => setConditions(e.target.value)}><option value="normal">Conditions habituelles</option><option value="wet">Piste humide / glissante</option><option value="indoor">Repli en salle</option><option value="limited">Matériel ou temps limité</option></select></Field>
     {conditions !== 'normal' && <p className="alert info small">Vérifier le lieu, les appuis, le matériel et les exercices possibles. Cette contrainte ne justifie pas automatiquement une dose différente. Précise ton choix ci-dessous.</p>}
     <Field label="Objectif de cette variante"><textarea rows={2} value={content.objective} onChange={(e) => setContent({ ...content, objective: e.target.value })} /></Field>

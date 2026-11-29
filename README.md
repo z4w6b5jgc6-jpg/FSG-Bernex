@@ -79,6 +79,8 @@ Mise à jour de la base après une nouvelle version : ouvrir **`<adresse du site
 >
 > **Mise à jour de sécurité (novembre 2026)** : sur un projet existant, exécuter le script **« 4 · Correctifs de sécurité »** de la page `/#/base` (rejouable). Vérifier aussi dans Supabase, *Authentication → Sign In / Providers → Email*, que **« Confirm email »** est activé. L'assistant IA est limité à 100 demandes par jour et par entraîneur (300 par club).
 
+> **Assistant IA (gratuit)** : il utilise les modèles gratuits de Cloudflare Workers AI (liaison « AI » du projet Pages), d'abord `gpt-oss-120b`, sinon Llama 3.3 70B automatiquement. Il reçoit la question, la séance ouverte et des moyennes anonymes du groupe (phase, semaine prévue, ressenti, tests), jamais de nom. Le quota gratuit de Cloudflare se renouvelle chaque nuit.
+
 ### 3. Créer son compte entraîneur
 1. Ouvrir le site → **Créer un compte**, confirmer via l'email reçu, se connecter, puis **« Je suis entraîneur »** et donner le nom du club.
    Seul le **premier** espace entraîneur de la base se crée ainsi. Les autres entraîneurs rejoignent le club par un **lien d'invitation entraîneur** (Réglages). Pour autoriser exceptionnellement un autre club sur la même base : dans le *SQL Editor*, `insert into club_creators (email) values ('adresse@exemple.ch');`.

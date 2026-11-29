@@ -10,7 +10,7 @@ import { CATEGORIES, FOCUSES } from '../data/defaults'
 import type { Block, Session, SessionItem } from '../types'
 import { emptyItem, errorMessage, itemSummary, uid } from '../lib/utils'
 import { suggestRecovery } from '../lib/recovery'
-import { AiAdvicePanel } from '../components/AiAdvicePanel'
+import { ChatPanel } from '../components/ChatPanel'
 import { planOf } from '../lib/targets'
 import { SessionNoteCard } from '../components/SessionNoteCard'
 
@@ -123,7 +123,10 @@ export function SessionEditor() {
           </Field>
         </div>
         <Field label="Objectif"><textarea rows={2} value={draft.objective} onChange={(e) => update({ objective: e.target.value })} placeholder="Ce que les athlètes doivent retenir de la séance" /></Field>
-        <AiAdvicePanel key={draft.id} session={draft} onApplyBlocks={setBlocks} />
+        <details className="session-ai card">
+          <summary><b>Assistant IA</b> <span className="small muted">: analyser, adapter (pluie, veille de compétition…), proposer une nouvelle version</span></summary>
+          <ChatPanel key={draft.id} session={draft} onApplyBlocks={setBlocks} storageKey={`athle-chat-session-${draft.id}`} />
+        </details>
       </div>
 
       <datalist id="exercise-names">
