@@ -1429,3 +1429,21 @@ i.grey, .group-dot.grey { background: color-mix(in srgb, var(--muted) 55%, var(-
 .dup-row { cursor: pointer; }
 .dup-row input[type='radio'] { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
 .check input[type='checkbox'] { flex-shrink: 0; width: 18px; height: 18px; }
+
+/* Sources importées */
+.source-list { display: grid; gap: .75rem; margin-top: .75rem; }
+.source-card { display: grid; gap: .35rem; }
+.source-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
+.source-head h2 { font-size: 1.05rem; margin: 0 0 .15rem; overflow-wrap: anywhere; }
+.source-head p { margin: 0; }
+.source-card .link { justify-self: start; }
+.source-preview { border-top: 1px solid var(--border); padding-top: .6rem; max-height: 70vh; overflow: auto; }
+.source-preview h3 { font-size: .95rem; margin: .9rem 0 .3rem; }
+.source-preview h3:first-child { margin-top: 0; }
+.source-doc p { margin: .15rem 0; font-size: .9rem; line-height: 1.45; }
+.source-doc p.bullet { padding-left: 1rem; }
+.source-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.source-table { border-collapse: collapse; font-size: .8rem; min-width: 100%; }
+.source-table th, .source-table td { border: 1px solid var(--border); padding: .35rem .5rem; text-align: left; vertical-align: top; min-width: 7rem; max-width: 22rem; white-space: pre-wrap; }
+.source-table th { background: var(--bg); font-weight: 650; position: sticky; top: 0; }
+.source-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bg) 50%, transparent); }
