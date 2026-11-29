@@ -185,6 +185,7 @@ export function createDemoApi(): Api {
     async signOut() {
       setEmail(null)
     },
+    async updatePassword() {},
     async resetPassword() {
       /* rien à faire en démo */
     },

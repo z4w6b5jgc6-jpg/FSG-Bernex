@@ -1,5 +1,5 @@
 import { Icon } from './components/Icon'
-import { lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { api } from './api'
 import { DataProvider, useData, useMyAthlete } from './lib/data'
@@ -8,6 +8,8 @@ import { Logo } from './components/Logo'
 import { AppLock } from './components/AppLock'
 import { logout } from './lib/lock'
 import { syncPush } from './lib/push'
+import { isRecovering, onRecoveryChange } from './lib/passwordRecovery'
+import { NewPassword } from './pages/NewPassword'
 import { Login } from './pages/Login'
 import { Join } from './pages/Join'
 import { CoachJoin } from './pages/CoachJoin'
@@ -181,9 +183,13 @@ function AthleteApp() {
 function RoleGate() {
   const { me } = useData()
   const role = me?.role, email = me?.email
+  const [recovering, setRecoveringState] = useState(isRecovering)
+  useEffect(() => onRecoveryChange(() => setRecoveringState(isRecovering())), [])
   // Notifications : l'abonnement de cet appareil suit le compte connecté
   useEffect(() => { if (role === 'coach' || role === 'athlete') syncPush() }, [role, email])
   if (!me) return <Login />
+  // Lien « Mot de passe oublié » : d'abord choisir le nouveau mot de passe
+  if (recovering) return <NewPassword email={me.email} />
   return (
     <AppLock key={me.email} email={me.email}>
       {me.role === 'coach' ? <CoachApp /> : me.role === 'athlete' ? <AthleteApp /> : <Onboarding />}

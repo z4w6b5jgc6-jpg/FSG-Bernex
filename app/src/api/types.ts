@@ -15,6 +15,8 @@ export interface Api {
   signUp(email: string, password: string): Promise<boolean>
   signOut(): Promise<void>
   resetPassword(email: string): Promise<void>
+  /** Nouveau mot de passe pour le compte connecté (après le lien « Mot de passe oublié », ou depuis les réglages) */
+  updatePassword(password: string): Promise<void>
 
   // Club
   createClub(name: string): Promise<void>
