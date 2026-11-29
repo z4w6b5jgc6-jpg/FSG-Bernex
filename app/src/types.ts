@@ -330,7 +330,12 @@ export interface Me {
   training_info?: string
   /** réglages de l'espace (coachs) */
   settings?: import('./lib/settings').ClubSettings
+  /** prénom affiché aux athlètes dans les messages (coachs) */
+  first_name?: string
 }
+
+/** Aperçu d'une séance à venir (titre, type, durée), visible avant l'ouverture du contenu */
+export interface SessionPreview { assignment_id: string; title: string; focus: string; duration_min: number | null }
 
 /** Entraîneur associé, ajouté par email */
 export interface CoachInvite {

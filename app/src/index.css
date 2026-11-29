@@ -2,7 +2,7 @@
   --bg: #f4f6fb;
   --surface: #ffffff;
   --text: #0f172a;
-  --muted: #64748b;
+  --muted: #566275; /* contraste ≥ 5,4:1 sur les fonds clairs (WCAG AA) */
   --border: #e2e8f0;
   /* Couleurs du club FSG Bernex-Confignon : vert #22a02f, jaune #f4c218 */
   --club-green: #22a02f;
@@ -95,7 +95,7 @@ input[type='checkbox'] { width: auto; accent-color: var(--primary); }
     padding-bottom: env(safe-area-inset-bottom);
   }
   .bottomnav a { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0.45rem 0; color: var(--muted); font-size: 1.2rem; }
-  .bottomnav a small { font-size: 0.68rem; }
+  .bottomnav a small { font-size: .7rem; }
   .bottomnav a.active { color: var(--primary); }
   .bottomnav a:hover { text-decoration: none; }
 }
@@ -366,7 +366,7 @@ a.goal:hover { text-decoration: none; }
 .record-mark { font-weight: 800; font-size: 1.1rem; color: var(--primary); }
 .note { border-top: 1px solid var(--border); padding-top: 0.5rem; white-space: pre-wrap; }
 .checkin .scale-btn { min-width: 2.4rem; height: 2.4rem; }
-.bar-col small { font-size: 0.65rem; color: var(--muted); }
+.bar-col small { font-size: .7rem; color: var(--muted); }
 .stat b { white-space: nowrap; }
 .nowrap { white-space: nowrap; }
 .fixed-value { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-weight: 600; }
@@ -685,9 +685,9 @@ input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; }
 }
 @media (max-width: 360px) {
   .brand-name { font-size: 0.95rem; }
-  .bottomnav a small { font-size: 0.62rem; }
+  .bottomnav a small { font-size: .7rem; }
 }
-.nav-badge { position: absolute; top: -4px; right: -2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 0.68rem; line-height: 18px; text-align: center; font-weight: 700; }
+.nav-badge { position: absolute; top: -4px; right: -2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #dc2626; color: #fff; font-size: .7rem; line-height: 18px; text-align: center; font-weight: 700; }
 .topnav a { position: relative; }
 .topnav .nav-badge { position: static; margin-left: 0.35rem; display: inline-block; }
 /* Lignes cliquables des listes (records, perfs) : zone de toucher confortable */
@@ -778,7 +778,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .icon-choice.on { border-color: var(--primary); }
 
 /* Season workspace: a restrained hierarchy, readable on tablet and phone. */
-.eyebrow { font-size: .69rem; font-weight: 750; letter-spacing: .12em; color: var(--muted); margin: 0 0 .4rem; }
+.eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .12em; color: var(--muted); margin: 0 0 .4rem; }
 .season-heading { gap: 1.4rem; margin: .5rem 0 1.4rem; }
 .season-heading h1 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.045em; line-height: 1.15; max-width: 25ch; }
 .season-toolbar { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: end; gap: 1rem; }
@@ -790,14 +790,14 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .season-line { display: flex; border-bottom: 1px solid var(--border); min-height: 50px; }
 .season-line:last-child { border-bottom: 0; }
 .season-label { width: 200px; flex-shrink: 0; position: sticky; left: 0; z-index: 2; background: var(--surface); padding: .65rem .85rem; border: 0; border-right: 1px solid var(--border); text-align: left; font-size: .78rem; color: var(--text); }
-.season-label small { display: block; color: var(--muted); font-size: .65rem; font-weight: 400; margin-top: .15rem; }
+.season-label small { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; margin-top: .15rem; }
 .season-edit { font-family: inherit; cursor: pointer; }
 .season-edit:hover { background: var(--bg); }
 .season-cells { flex: 1; display: grid; grid-template-columns: repeat(var(--season-weeks), 1fr); }
-.season-week { display: flex; align-items: center; justify-content: center; text-align: center; font-size: .6rem; border-right: 1px solid var(--border); padding: .3rem .15rem; min-width: 0; overflow-wrap: anywhere; }
+.season-week { display: flex; align-items: center; justify-content: center; text-align: center; font-size: .7rem; border-right: 1px solid var(--border); padding: .3rem .15rem; min-width: 0; overflow-wrap: anywhere; }
 .holiday-cell { background: var(--warn-soft); color: var(--warn); }
 .season-track { position: relative; flex: 1; background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--season-weeks) - 1px), var(--border) calc(100% / var(--season-weeks) - 1px), var(--border) calc(100% / var(--season-weeks))); }
-.season-bar { position: absolute; top: 9px; bottom: 9px; border-width: 1px; border-color: #ffffffb0; border-radius: 6px; color: white; cursor: pointer; text-align: left; padding: .2rem .4rem; overflow: hidden; white-space: nowrap; font: inherit; font-size: .68rem; min-width: 6px; }
+.season-bar { position: absolute; top: 9px; bottom: 9px; border-width: 1px; border-color: #ffffffb0; border-radius: 6px; color: white; cursor: pointer; text-align: left; padding: .2rem .4rem; overflow: hidden; white-space: nowrap; font: inherit; font-size: .7rem; min-width: 6px; }
 .season-bar:hover { filter: brightness(1.15); }
 .season-legend { display: flex; gap: .6rem 1rem; flex-wrap: wrap; margin: 1rem 0; font-size: .72rem; color: var(--muted); }
 .season-legend span { display: inline-flex; gap: .4rem; align-items: center; }
@@ -822,8 +822,8 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
  .season-roster { grid-template-columns: 1fr; }
 }
 .season-chart.season-overview { min-width: 780px; }
-.season-overview .season-week { font-size: .52rem; padding-left: 0; padding-right: 0; }
-.season-overview .season-line:first-child .season-week { font-size: .67rem; overflow: visible; justify-content: flex-start; white-space: nowrap; }
+.season-overview .season-week { font-size: .62rem; padding-left: 0; padding-right: 0; }
+.season-overview .season-line:first-child .season-week { font-size: .7rem; overflow: visible; justify-content: flex-start; white-space: nowrap; }
 .season-overview .holiday-cell { font-size: 0; }
 .season-overview .season-line:first-child { min-height: 36px; }
 .season-page .btn { white-space: normal; text-align: center; }
@@ -868,15 +868,15 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .histogram-panel select { width:auto; max-width:300px; font-size:.8rem; }
 .histogram-scroll { overflow-x:auto; }
 .histogram-area { position:relative; height:225px; min-width:650px; margin-top:1rem; padding-left:30px; }
-.histogram-axis { position:absolute; left:0; top:22px; bottom:29px; display:flex; flex-direction:column; justify-content:space-between; font-size:.65rem; color:var(--muted); }
+.histogram-axis { position:absolute; left:0; top:22px; bottom:29px; display:flex; flex-direction:column; justify-content:space-between; font-size:.7rem; color:var(--muted); }
 .histogram-columns { display:grid; height:220px; background:repeating-linear-gradient(to top,transparent 0,transparent 39px,var(--border) 40px); }
 .histogram-column { position:relative; display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch; border:0; border-right:2px solid var(--surface); padding:0; background:transparent; color:var(--text); cursor:pointer; min-width:0; }
 .histogram-column:hover { background:var(--primary-soft); }
-.histogram-event { position:absolute; top:2px; left:0; right:0; text-align:center; font-size:.65rem; color:var(--warn); }
+.histogram-event { position:absolute; top:2px; left:0; right:0; text-align:center; font-size:.7rem; color:var(--warn); }
 .histogram-bar { display:block; margin:0 1px 9px; border-radius:3px 3px 0 0; transition:height .15s; }
 .histogram-unknown, .histogram-partial { background-image:repeating-linear-gradient(45deg,transparent 0,transparent 3px,#ffffff90 3px,#ffffff90 5px); }
 .histogram-phase { height:6px; flex-shrink:0; }
-.histogram-month { height:29px; text-align:left; font-size:.65rem; line-height:27px; white-space:nowrap; overflow:visible; color:var(--muted); }
+.histogram-month { height:29px; text-align:left; font-size:.7rem; line-height:27px; white-space:nowrap; overflow:visible; color:var(--muted); }
 .vacation-week { box-shadow:inset 0 0 0 1000px #9aa4b214; }
 .training-desk h2 { margin:.25rem 0; }
 .desk-roster { margin-top:.7rem; }
@@ -906,7 +906,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .set-check.checked { background:var(--primary); color:white; }
 .rest-timer { position:sticky; top:4px; z-index:8; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; padding:.7rem 1rem; background:var(--surface); border:1px solid var(--primary); border-radius:10px; box-shadow:var(--shadow); }
 .rest-timer > div { display:flex; gap:.7rem; align-items:center; margin-right:auto; }
-.rest-timer small { font-size:.6rem; letter-spacing:.08em; color:var(--muted); }
+.rest-timer small { font-size:.7rem; letter-spacing:.08em; color:var(--muted); }
 .rest-timer b { font-size:1.5rem; font-variant-numeric:tabular-nums; }
 .athlete-shortcuts { display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; }
 .athlete-shortcuts a { display:flex; flex-direction:column; gap:.4rem; }
@@ -942,7 +942,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 @media(max-width:720px){.rest-timer{top:calc(3.6rem + env(safe-area-inset-top))}}
 .performance-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:.75rem 0}
 .performance-highlights>div{border:1px solid var(--border);padding:.8rem;border-radius:8px;display:flex;flex-direction:column;gap:.3rem}
-.performance-highlights b{font-size:1.15rem}.performance-highlights small{font-size:.65rem;color:var(--muted)}
+.performance-highlights b{font-size:1.15rem}.performance-highlights small{font-size:.7rem;color:var(--muted)}
 .import-block-edit{border:1px solid var(--border);border-radius:8px;padding:.75rem;margin:.6rem 0}.import-block-edit details{margin:.45rem 0}.import-block-edit .form{padding:.7rem;background:var(--bg)}
 
 /* Identité sportive : espace calme, accents précis, mouvement discret. */
@@ -959,7 +959,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .ribbon-day { display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.7rem .25rem;border:1px solid transparent;border-radius:14px;color:var(--muted);transition:background .18s,transform .18s; }
 .ribbon-day span { font-size:.72rem;text-transform:capitalize; }
 .ribbon-day b { font-size:1.25rem;font-weight:650;color:var(--text); }
-.ribbon-day small { font-size:.62rem; }
+.ribbon-day small { font-size:.7rem; }
 .ribbon-day:hover { background:var(--surface);text-decoration:none;transform:translateY(-2px); }
 .ribbon-day.is-today { background:var(--surface);border-color:var(--border);box-shadow:0 3px 12px #192d2510; }
 .ribbon-day.is-today b { color:var(--primary); }
@@ -974,8 +974,8 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .next-training>p,.next-training>h2,.next-training>.row,.hero-label,.next-training>.btn { position:relative;z-index:1; }
 .next-training h2 { font-size:1.55rem;line-height:1.25;max-width:440px;letter-spacing:-.025em; }
 .next-training .muted { color:#c0d7cf;max-width:80%; }
-.next-training .eyebrow { color:#b5d3c8;font-size:.65rem;margin-top:1.15rem; }
-.hero-label { display:flex;align-items:center;gap:.5rem;color:#d6e8df;font-size:.6rem;letter-spacing:.16em; }
+.next-training .eyebrow { color:#b5d3c8;font-size:.7rem;margin-top:1.15rem; }
+.hero-label { display:flex;align-items:center;gap:.5rem;color:#d6e8df;font-size:.7rem;letter-spacing:.16em; }
 .next-training .btn.primary { background:#d5edb6;color:#173c2e;border-color:#d5edb6; }
 .next-training .btn:not(.primary) { background:#ffffff0d;color:#fff;border-color:#ffffff38; }
 .track-art { position:absolute;z-index:0;inset:0;overflow:hidden;opacity:.28;pointer-events:none; }
@@ -1001,7 +1001,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .exercise-tracker { border-radius:16px; }.set-check { transition:background .18s,transform .18s; }.set-check:active{transform:scale(.92)}
 @media(min-width:721px){.topnav a { padding:.65rem .8rem;border-radius:10px;transition:background .18s,transform .18s; }.topnav a:hover{transform:translateX(2px)}}
 @media(max-width:720px){
- .week-ribbon { gap:.1rem;margin:1.2rem 0 .8rem; }.ribbon-day { padding:.55rem .1rem;border-radius:10px; }.ribbon-day b{font-size:1.05rem}.ribbon-day small{font-size:.55rem}
+ .week-ribbon { gap:.1rem;margin:1.2rem 0 .8rem; }.ribbon-day { padding:.55rem .1rem;border-radius:10px; }.ribbon-day b{font-size:1.05rem}.ribbon-day small{font-size:.7rem}
  .dashboard-kpis a { padding:.8rem 1rem;border-bottom:1px solid var(--border); }.dashboard-kpis a:nth-child(2){border-right:0}.dashboard-kpis a:nth-child(n+3){border-bottom:0}
  .next-training { padding:1.25rem;min-height:280px; }.next-training h2{font-size:1.4rem}.next-training .muted{max-width:90%}
  .agenda-controls { gap:.65rem; }.agenda-search{width:100%}.agenda-search input{width:100%}.segmented{width:100%}.segmented button{flex:1}
@@ -1023,32 +1023,32 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .cycle-scenario-bar>div:not(.field) { flex:1; }
 .macro-tabs { display:flex;gap:.5rem;overflow-x:auto;padding:.3rem 0 .8rem; }
 .macro-tabs button { display:flex;flex-direction:column;gap:.3rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-weight:650;padding:.7rem 1rem;min-width:140px;text-align:left;cursor:pointer; }
-.macro-tabs button small { color:var(--muted);font-size:.68rem;font-weight:400; }
+.macro-tabs button small { color:var(--muted);font-size:.7rem;font-weight:400; }
 .macro-tabs button.active { background:var(--primary-soft);border-color:var(--primary); }
 .phase-development { display:flex;gap:.6rem;overflow-x:auto;padding:.4rem 0 1rem; }
 .phase-card { display:flex;flex-direction:column;gap:.3rem;text-align:left;flex:1 0 210px;max-width:320px;border:1px solid var(--border);border-top:4px solid;border-radius:12px;padding:.9rem;background:var(--surface);color:var(--text);font:inherit;cursor:pointer; }
-.phase-card .eyebrow { font-size:.55rem;color:var(--muted); }.phase-card>b{font-size:1.05rem}.phase-card>small{font-size:.65rem;color:var(--muted)}.phase-card>p{font-size:.78rem;line-height:1.5}.phase-card .tiny{font-size:.68rem}
+.phase-card .eyebrow { font-size:.7rem;color:var(--muted); }.phase-card>b{font-size:1.05rem}.phase-card>small{font-size:.7rem;color:var(--muted)}.phase-card>p{font-size:.78rem;line-height:1.5}.phase-card .tiny{font-size:.7rem}
 .phase-card:hover { background:var(--bg); }
 .cycle-week-nav { display:flex;gap:.45rem;overflow-x:auto;padding:.4rem 0 .8rem; }
 .cycle-week-nav button { flex:0 0 155px;display:flex;flex-direction:column;gap:.35rem;border:1px solid var(--border);border-bottom:4px solid;border-radius:9px;background:var(--surface);color:var(--text);text-align:left;padding:.7rem;cursor:pointer; }
-.cycle-week-nav button small,.cycle-week-nav button span { font-size:.65rem;color:var(--muted); }.cycle-week-nav button b{font-size:.73rem}
+.cycle-week-nav button small,.cycle-week-nav button span { font-size:.7rem;color:var(--muted); }.cycle-week-nav button b{font-size:.73rem}
 .cycle-week-nav button[aria-pressed=true] { background:var(--primary-soft);outline:1px solid var(--primary);outline-offset:-1px; }
 .microcycle-editor { margin:1rem 0;border:1px solid var(--border);border-radius:14px;padding:1.2rem;background:var(--bg); }
-.microcycle-editor>.row .eyebrow{font-size:.65rem}.microcycle-editor>.row h3{font-size:1.2rem;margin:.4rem 0}
+.microcycle-editor>.row .eyebrow{font-size:.7rem}.microcycle-editor>.row h3{font-size:1.2rem;margin:.4rem 0}
 .cycle-week-stats { display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;margin:1rem 0;color:var(--muted);font-size:.72rem; }.cycle-week-stats b{font-size:1.15rem;color:var(--text);margin-right:.2rem}
 .microcycle-days { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0; }
 .micro-day { background:var(--surface);border:1px solid var(--border);padding:1rem;border-radius:12px;min-width:0; }
 .micro-day>.row>b { font-size:.83rem;text-transform:capitalize; }.micro-day>.row{margin-bottom:.8rem}
 .micro-day .field { font-size:.73rem;margin-bottom:.7rem; }.micro-day input,.micro-day select{font-size:.78rem}
 .linked-training { padding:.7rem .8rem;border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:6px;margin:.65rem 0;font-size:.8rem; }
-.linked-training summary{cursor:pointer}.linked-training summary small{display:block;color:var(--muted);margin-top:.3rem;font-size:.68rem}
+.linked-training summary{cursor:pointer}.linked-training summary small{display:block;color:var(--muted);margin-top:.3rem;font-size:.7rem}
 .cycle-conflicts,.cycle-compare,.cycle-research { margin:1rem 0;font-size:.8rem; }.cycle-conflicts{color:var(--warn)}.cycle-conflicts summary,.cycle-compare summary,.cycle-research summary{cursor:pointer;font-weight:650;padding:.5rem 0}
-.cycle-sources { display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.65rem;margin:.8rem 0; }
+.cycle-sources { display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.7rem;margin:.8rem 0; }
 .cycle-validation { padding:1rem;border:1px solid var(--border);border-radius:10px;margin-top:1rem;font-size:.8rem; }.cycle-validation>.row{margin:.8rem 0}
 @media(max-width:720px){.cycle-development{padding:1rem}.cycle-levels{grid-template-columns:1fr;gap:.8rem}.cycle-scenario-bar{gap:.8rem;padding:.8rem}.cycle-scenario-bar>*{width:100%}.microcycle-days{grid-template-columns:1fr}.microcycle-editor{padding:.8rem}.phase-card{flex-basis:230px}.cycle-week-stats{gap:.6rem}.cycle-week-stats span{width:100%}}
-.cycle-athlete-context{border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1rem 0;background:var(--bg)}.cycle-athlete-context summary{cursor:pointer;font-size:.85rem}.cycle-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.cycle-context-grid>div{min-width:0}.cycle-context-grid .eyebrow{font-size:.6rem;margin-top:.7rem}.cycle-report{padding:.7rem;background:var(--surface);border-radius:8px;margin-bottom:.7rem}.cycle-context-actions{margin-bottom:1rem}@media(max-width:720px){.cycle-context-grid{grid-template-columns:1fr}.cycle-context-grid p{overflow-wrap:anywhere}}
-.session-illustrations{display:flex;flex-wrap:wrap;gap:.7rem;margin:.8rem 0}.session-illustrations figure{margin:0;max-width:100%;flex:1 1 240px}.session-illustrations figure>button:first-child{border:1px solid var(--border);background:white;border-radius:9px;padding:.5rem;cursor:zoom-in;width:100%}.session-illustrations img{display:block;max-width:100%;max-height:210px;object-fit:contain;margin:auto}.session-illustrations figcaption{font-size:.68rem;color:var(--muted);margin:.35rem 0;overflow-wrap:anywhere}.illustration-large{display:block;max-width:100%;max-height:75vh;object-fit:contain;margin:auto;background:white}.import-summary{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;font-size:.8rem}.import-summary span{color:var(--muted)}.import-common h2{margin:.3rem 0}.import-review-check{margin:1rem 0;font-size:.8rem}
-.weekly-toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.weekly-toolbar>.row{flex:1}.weekly-toolbar .field{margin:0;min-width:175px}.review-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:1rem 0}.review-kpis>div{display:flex;flex-direction:column;gap:.3rem;background:var(--surface);padding:1rem 1.2rem}.review-kpis b{font-size:1.8rem;letter-spacing:-.04em}.review-kpis span{font-size:.72rem;color:var(--muted)}.weekly-table{min-width:850px}.weekly-table td{font-size:.8rem}.weekly-table td:first-child{min-width:220px;max-width:320px}.review-selected{background:var(--primary-soft)}.review-athlete-detail{margin:1.2rem 0;padding:1.3rem}.review-athlete-detail h2{margin:.3rem 0;font-size:1.5rem}.week-comparison{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0}.week-comparison>div{display:flex;flex-direction:column;gap:.45rem;border:1px solid var(--border);border-radius:12px;padding:1rem;background:var(--bg)}.week-comparison span{font-size:.72rem;color:var(--muted)}.week-comparison b{font-size:1.25rem}.week-comparison small{font-size:.65rem;color:var(--muted)}.review-training-list{display:flex;flex-direction:column;gap:.8rem;margin:1rem 0}.review-training{border:1px solid var(--border);border-radius:12px;padding:1rem}.review-training>.row .eyebrow{font-size:.65rem}.review-training h3{margin:.4rem 0}.review-training-values{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0}.review-training-values>span{display:flex;flex-direction:column;gap:.3rem;font-size:.65rem;color:var(--muted)}.review-training-values b{font-size:.88rem;color:var(--text)}.review-training details{font-size:.8rem;margin:.7rem 0}.weekly-decision{padding:1.1rem;background:var(--bg);border-radius:12px}.weekly-draft{margin:1rem 0;padding-top:1rem;border-top:1px solid var(--border);display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.weekly-draft>.field{flex:1;min-width:200px}.weekly-draft>p{width:100%}.prior-week-review{padding:.8rem;background:var(--surface);border-radius:8px;margin:.6rem 0;font-size:.8rem}.prior-week-review>p:last-child{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:720px){.review-kpis,.week-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}.review-kpis>div{padding:.8rem}.review-kpis b{font-size:1.4rem}.weekly-toolbar>.field{flex:1}.weekly-toolbar>.row{width:100%;flex:auto}.review-athlete-detail{padding:.8rem}.review-training-values{grid-template-columns:repeat(2,1fr)}.weekly-draft>*{width:100%}.week-comparison>div{padding:.8rem}}
+.cycle-athlete-context{border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1rem 0;background:var(--bg)}.cycle-athlete-context summary{cursor:pointer;font-size:.85rem}.cycle-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.cycle-context-grid>div{min-width:0}.cycle-context-grid .eyebrow{font-size:.7rem;margin-top:.7rem}.cycle-report{padding:.7rem;background:var(--surface);border-radius:8px;margin-bottom:.7rem}.cycle-context-actions{margin-bottom:1rem}@media(max-width:720px){.cycle-context-grid{grid-template-columns:1fr}.cycle-context-grid p{overflow-wrap:anywhere}}
+.session-illustrations{display:flex;flex-wrap:wrap;gap:.7rem;margin:.8rem 0}.session-illustrations figure{margin:0;max-width:100%;flex:1 1 240px}.session-illustrations figure>button:first-child{border:1px solid var(--border);background:white;border-radius:9px;padding:.5rem;cursor:zoom-in;width:100%}.session-illustrations img{display:block;max-width:100%;max-height:210px;object-fit:contain;margin:auto}.session-illustrations figcaption{font-size:.7rem;color:var(--muted);margin:.35rem 0;overflow-wrap:anywhere}.illustration-large{display:block;max-width:100%;max-height:75vh;object-fit:contain;margin:auto;background:white}.import-summary{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;font-size:.8rem}.import-summary span{color:var(--muted)}.import-common h2{margin:.3rem 0}.import-review-check{margin:1rem 0;font-size:.8rem}
+.weekly-toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.weekly-toolbar>.row{flex:1}.weekly-toolbar .field{margin:0;min-width:175px}.review-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:1rem 0}.review-kpis>div{display:flex;flex-direction:column;gap:.3rem;background:var(--surface);padding:1rem 1.2rem}.review-kpis b{font-size:1.8rem;letter-spacing:-.04em}.review-kpis span{font-size:.72rem;color:var(--muted)}.weekly-table{min-width:850px}.weekly-table td{font-size:.8rem}.weekly-table td:first-child{min-width:220px;max-width:320px}.review-selected{background:var(--primary-soft)}.review-athlete-detail{margin:1.2rem 0;padding:1.3rem}.review-athlete-detail h2{margin:.3rem 0;font-size:1.5rem}.week-comparison{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0}.week-comparison>div{display:flex;flex-direction:column;gap:.45rem;border:1px solid var(--border);border-radius:12px;padding:1rem;background:var(--bg)}.week-comparison span{font-size:.72rem;color:var(--muted)}.week-comparison b{font-size:1.25rem}.week-comparison small{font-size:.7rem;color:var(--muted)}.review-training-list{display:flex;flex-direction:column;gap:.8rem;margin:1rem 0}.review-training{border:1px solid var(--border);border-radius:12px;padding:1rem}.review-training>.row .eyebrow{font-size:.7rem}.review-training h3{margin:.4rem 0}.review-training-values{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0}.review-training-values>span{display:flex;flex-direction:column;gap:.3rem;font-size:.7rem;color:var(--muted)}.review-training-values b{font-size:.88rem;color:var(--text)}.review-training details{font-size:.8rem;margin:.7rem 0}.weekly-decision{padding:1.1rem;background:var(--bg);border-radius:12px}.weekly-draft{margin:1rem 0;padding-top:1rem;border-top:1px solid var(--border);display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.weekly-draft>.field{flex:1;min-width:200px}.weekly-draft>p{width:100%}.prior-week-review{padding:.8rem;background:var(--surface);border-radius:8px;margin:.6rem 0;font-size:.8rem}.prior-week-review>p:last-child{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:720px){.review-kpis,.week-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}.review-kpis>div{padding:.8rem}.review-kpis b{font-size:1.4rem}.weekly-toolbar>.field{flex:1}.weekly-toolbar>.row{width:100%;flex:auto}.review-athlete-detail{padding:.8rem}.review-training-values{grid-template-columns:repeat(2,1fr)}.weekly-draft>*{width:100%}.week-comparison>div{padding:.8rem}}
 
 /* Pont entre les phases de préparation et la semaine effectivement programmée. */
 .planning-cycles {margin: 1rem 0 1.5rem;}
@@ -1090,9 +1090,9 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .cockpit-roster-controls>input {max-width:260px;font-size:.8rem;}
 .cockpit-roster-controls .segmented {flex-wrap:wrap;}
 .cockpit-athletes {font-size:.78rem;min-width:850px;}
-.cockpit-athletes th {font-size:.65rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:650;}
+.cockpit-athletes th {font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:650;}
 .cockpit-athletes td {vertical-align:middle;padding:.85rem .65rem;}
-.cockpit-athletes td>small {display:block;font-size:.68rem;color:var(--muted);margin-top:.25rem;}
+.cockpit-athletes td>small {display:block;font-size:.7rem;color:var(--muted);margin-top:.25rem;}
 .cockpit-athletes .cockpit-goal {max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .cockpit-load {display:flex;gap:.65rem;align-items:center;}
 .cockpit-load b {white-space:nowrap;font-variant-numeric:tabular-nums;}
@@ -1103,7 +1103,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .cockpit-bottom-grid>.card {padding:1.2rem;}
 .cockpit-cycle-strip {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;margin:.7rem 0;}
 .cockpit-cycle-strip>a {display:flex;flex-direction:column;gap:.4rem;border:1px solid var(--border);border-top:3px solid var(--border);border-radius:8px;padding:.6rem .4rem;color:var(--text);min-width:0;overflow-wrap:anywhere;}
-.cockpit-cycle-strip small {font-size:.63rem;color:var(--muted);}
+.cockpit-cycle-strip small {font-size:.7rem;color:var(--muted);}
 .cockpit-cycle-strip b {font-size:.7rem;line-height:1.3;}
 .cockpit-phase-count {display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;font-size:.72rem;border-top:1px solid var(--border);padding-top:.75rem;margin-top:.75rem;}
 .cockpit-event {display:flex;align-items:center;gap:.7rem;padding:.85rem 0;border-top:1px solid var(--border);color:var(--text);font-size:.8rem;}
@@ -1119,7 +1119,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .cockpit-card-goal {margin:.65rem 0;}
 .cockpit-member-stats {display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:.75rem 0;border-top:1px solid var(--border);}
 .cockpit-member-stats>div {display:flex;flex-direction:column;gap:.25rem;}
-.cockpit-member-stats small {font-size:.65rem;color:var(--muted);}
+.cockpit-member-stats small {font-size:.7rem;color:var(--muted);}
 .cockpit-member-stats b {font-size:.85rem;}
 @media(max-width:1150px){.cockpit-desktop-roster{display:none;}.cockpit-member-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}}
 @media(max-width:900px){.cockpit-member-cards{grid-template-columns:1fr;}.cockpit-top-grid{grid-template-columns:1fr;}}
@@ -1139,7 +1139,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .manager-cockpit .next-training {min-height:200px;padding:1.2rem;border-radius:10px;}
 .manager-cockpit .next-training h2 {font-size:1.25rem;}.manager-cockpit .next-training .row {margin-top:.8rem;}
 .manager-cockpit .card:not(.next-training) {border-radius:9px;box-shadow:none;}
-.manager-cockpit .cockpit-disclaimer {font-size:.62rem;}
+.manager-cockpit .cockpit-disclaimer {font-size:.7rem;}
 .manager-cockpit .cockpit-athletes td {padding:.65rem;}
 .coach-person-button {background:none;border:0;padding:0;font:inherit;font-weight:650;color:var(--text);cursor:pointer;text-align:left;}
 .coach-person-button:hover {color:#7160cd;text-decoration:underline;}
@@ -1149,38 +1149,38 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .planning-workspace .season-planning-intro {margin:.8rem 0;}.planning-workspace .season-planning-intro .btn.primary {background:var(--surface);color:var(--text);border-color:var(--border);}
 .coach-work-board {background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
 .work-board-columns,.work-board-row {display:grid;grid-template-columns:minmax(220px,2.5fr) minmax(130px,1.35fr) minmax(100px,1fr) minmax(115px,1fr) 90px;align-items:center;}
-.work-board-columns {padding:.75rem .85rem;font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--border);}
+.work-board-columns {padding:.75rem .85rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--border);}
 .work-board-day {border-left:4px solid var(--border);}.work-board-day-head {display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.65rem .75rem;background:var(--bg);border-bottom:1px solid var(--border);}
 .work-board-day-head>div {display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;}.work-board-day-head b {font-size:.82rem;}.work-day-dot {width:8px;height:8px;border-radius:50%;background:var(--muted);}
 .work-board-row {width:100%;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0;text-align:left;font:inherit;background:transparent;color:var(--text);cursor:pointer;}
 .work-board-row:hover {background:var(--bg);}.work-board-row>span {padding:.75rem .65rem;border-right:1px solid var(--border);height:100%;display:flex;justify-content:center;flex-direction:column;min-width:0;font-size:.74rem;}
-.work-board-row>span:last-child {border-right:0;}.work-board-title {gap:.55rem;flex-direction:row!important;justify-content:flex-start!important;align-items:center;}.work-board-title b {font-size:.8rem;font-weight:600;}.work-board-title small {display:block;font-size:.65rem;color:var(--muted);margin-top:.25rem;}
-.work-row-symbol {border:1px solid var(--border);color:#8878df;border-radius:5px;padding:.1rem .3rem;flex-shrink:0;}.work-board-audience {gap:.3rem;}.member-initials {display:flex;padding-left:0;}.member-initials i {font-style:normal;font-size:.6rem;border-radius:50%;background:var(--primary-soft);border:2px solid var(--surface);width:23px;height:23px;display:grid;place-items:center;margin-left:-3px;}
+.work-board-row>span:last-child {border-right:0;}.work-board-title {gap:.55rem;flex-direction:row!important;justify-content:flex-start!important;align-items:center;}.work-board-title b {font-size:.8rem;font-weight:600;}.work-board-title small {display:block;font-size:.7rem;color:var(--muted);margin-top:.25rem;}
+.work-row-symbol {border:1px solid var(--border);color:#8878df;border-radius:5px;padding:.1rem .3rem;flex-shrink:0;}.work-board-audience {gap:.3rem;}.member-initials {display:flex;padding-left:0;}.member-initials i {font-style:normal;font-size:.7rem;border-radius:50%;background:var(--primary-soft);border:2px solid var(--surface);width:23px;height:23px;display:grid;place-items:center;margin-left:-3px;}
 .work-board-row>.work-phase {color:white;text-align:center;background:#7b879a;font-weight:600;}.work-board-row>.work-status {text-align:center;font-weight:650;}.work-status.planned {background:#eeecfa;color:#65539f;}.work-status.today {background:#e8f2ff;color:#2762a3;}.work-status.done {background:#e3f3ed;color:#277755;}.work-status.review {background:#fff0d4;color:#90621e;}
-.work-presence {text-align:center;gap:.2rem;}.work-presence small {font-size:.6rem;color:var(--muted);}.work-board-empty {font-size:.73rem;color:var(--muted);padding:.85rem;margin:0;}.work-board-event {display:block;padding:.7rem;font-size:.78rem;background:var(--primary-soft);}
+.work-presence {text-align:center;gap:.2rem;}.work-presence small {font-size:.7rem;color:var(--muted);}.work-board-empty {font-size:.73rem;color:var(--muted);padding:.85rem;margin:0;}.work-board-event {display:block;padding:.7rem;font-size:.78rem;background:var(--primary-soft);}
 .side-panel-backdrop {position:fixed;inset:0;background:#17223a45;z-index:150;display:flex;justify-content:flex-end;}.coach-side-panel {width:min(620px,95vw);height:100%;height:100dvh;background:var(--surface);box-shadow:-12px 0 40px #17223a1f;display:flex;flex-direction:column;outline:none;}
-.coach-side-panel>header {display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.3rem;border-bottom:1px solid var(--border);}.coach-side-panel>header h2 {font-size:1.25rem;margin:.25rem 0 0;}.side-panel-body {overflow-y:auto;padding:1.3rem;overscroll-behavior:contain;}.side-panel-body>h3 {margin-top:1.5rem;}.panel-meta {font-size:.75rem;color:var(--muted);}.panel-tabs {margin:1rem 0;}.panel-objective {padding:1rem;background:var(--bg);border-left:3px solid #8878df;margin:1rem 0;}.panel-objective h3{font-size:1rem;}.panel-reference {display:grid;grid-template-columns:1.5fr 1fr auto;gap:.7rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.8rem;}.panel-reference small{color:var(--muted);font-size:.65rem;}.panel-footer-actions {display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.3rem;}.panel-person {padding:1rem 0;border-bottom:1px solid var(--border);}.panel-person>.pill {margin-right:.5rem;}
+.coach-side-panel>header {display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.3rem;border-bottom:1px solid var(--border);}.coach-side-panel>header h2 {font-size:1.25rem;margin:.25rem 0 0;}.side-panel-body {overflow-y:auto;padding:1.3rem;overscroll-behavior:contain;}.side-panel-body>h3 {margin-top:1.5rem;}.panel-meta {font-size:.75rem;color:var(--muted);}.panel-tabs {margin:1rem 0;}.panel-objective {padding:1rem;background:var(--bg);border-left:3px solid #8878df;margin:1rem 0;}.panel-objective h3{font-size:1rem;}.panel-reference {display:grid;grid-template-columns:1.5fr 1fr auto;gap:.7rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.8rem;}.panel-reference small{color:var(--muted);font-size:.7rem;}.panel-footer-actions {display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.3rem;}.panel-person {padding:1rem 0;border-bottom:1px solid var(--border);}.panel-person>.pill {margin-right:.5rem;}
 /* Journal sportif : prescription séparée des réalisations, historique en lecture. */
 .athlete-session-workspace {max-width:1000px;margin:0 auto;--journal-blue:#426bc3;}.athlete-workout-heading {padding:1rem 0 .5rem;}.athlete-workout-heading h1 {font-size:2rem;line-height:1.15;letter-spacing:-.04em;margin:.5rem 0 .8rem;max-width:650px;}.athlete-workout-heading .eyebrow {color:var(--journal-blue);}
 .journal-overview {position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0 1.3rem;border-bottom:1px solid var(--border);margin:.5rem 0 1rem;}.journal-overview>div:first-child {display:flex;flex-direction:column;gap:.2rem;}.journal-overview b {font-size:1.9rem;letter-spacing:-.04em;}.journal-overview b span {font-size:1.1rem;color:var(--muted);}.journal-overview small {font-size:.7rem;color:var(--muted);}.journal-finish {background:var(--journal-blue);color:white;border-color:var(--journal-blue);}.journal-progress {position:absolute;bottom:-1px;left:0;height:3px;width:100%;background:var(--border);}.journal-progress>span {height:100%;display:block;background:var(--journal-blue);}
-.training-journal .goal {background:none;border:0;border-left:3px solid var(--journal-blue);border-radius:0;padding:.6rem .9rem;font-size:.85rem;}.training-journal .workout-block>h2 {display:flex;align-items:center;gap:.65rem;font-size:1rem;margin:1.6rem 0 1rem;}.training-journal .workout-block>h2 small {margin-left:auto;font-size:.65rem;color:var(--muted);font-weight:500;}.journal-block-index {font-size:.7rem;color:var(--journal-blue);border:1px solid var(--border);border-radius:6px;padding:.4rem;}
-.training-journal .exercise-tracker {padding:1.1rem;margin:.85rem 0;border-radius:10px;box-shadow:none;}.training-journal .exercise-tracker h3 {font-size:1rem;display:flex;align-items:center;gap:.55rem;margin:0;}.exercise-title-icon {color:var(--journal-blue);font-size:1.1rem;}.training-journal .workout-prescription {display:flex;flex-direction:column;gap:.25rem;background:var(--bg);padding:.7rem;border-radius:6px;font-size:.82rem;}.workout-prescription>.tiny {font-weight:650;color:var(--muted);font-size:.6rem;letter-spacing:.08em;}
-.exercise-previous {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:.65rem 0;margin-bottom:.6rem;font-size:.72rem;color:var(--muted);}.exercise-previous>span {font-size:.58rem;letter-spacing:.06em;font-weight:650;}.exercise-previous p {flex-basis:100%;margin:0;font-size:.75rem;}.training-journal .set-head {font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}.training-journal .set-grid:not(.set-head)>b {font-size:.8rem;background:var(--bg);border-radius:5px;padding:.5rem;text-align:center;}.training-journal .set-grid input {font-weight:600;text-align:center;border-color:transparent;background:var(--bg);font-size:.85rem;min-height:42px;}.training-journal .set-check {min-height:42px;min-width:42px;border-radius:6px;}.training-journal .set-check.checked {background:#d7eee3;border-color:#a2cbb8;color:#207655;}.training-journal .set-done {background:#eff8f3;}.training-journal .journal-exercise-actions {margin-top:.8rem;gap:.5rem;}.training-journal .journal-exercise-actions .btn.primary {background:var(--journal-blue);border-color:var(--journal-blue);color:white;}.training-journal .rest-timer {border-color:var(--journal-blue);background:var(--surface);border-radius:10px;box-shadow:var(--shadow);top:10px;z-index:30;}.training-journal .rest-timer b {color:var(--journal-blue);font-variant-numeric:tabular-nums;}.workout-feedback {scroll-margin-top:80px;margin-top:2rem;}
+.training-journal .goal {background:none;border:0;border-left:3px solid var(--journal-blue);border-radius:0;padding:.6rem .9rem;font-size:.85rem;}.training-journal .workout-block>h2 {display:flex;align-items:center;gap:.65rem;font-size:1rem;margin:1.6rem 0 1rem;}.training-journal .workout-block>h2 small {margin-left:auto;font-size:.7rem;color:var(--muted);font-weight:500;}.journal-block-index {font-size:.7rem;color:var(--journal-blue);border:1px solid var(--border);border-radius:6px;padding:.4rem;}
+.training-journal .exercise-tracker {padding:1.1rem;margin:.85rem 0;border-radius:10px;box-shadow:none;}.training-journal .exercise-tracker h3 {font-size:1rem;display:flex;align-items:center;gap:.55rem;margin:0;}.exercise-title-icon {color:var(--journal-blue);font-size:1.1rem;}.training-journal .workout-prescription {display:flex;flex-direction:column;gap:.25rem;background:var(--bg);padding:.7rem;border-radius:6px;font-size:.82rem;}.workout-prescription>.tiny {font-weight:650;color:var(--muted);font-size:.7rem;letter-spacing:.08em;}
+.exercise-previous {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:.65rem 0;margin-bottom:.6rem;font-size:.72rem;color:var(--muted);}.exercise-previous>span {font-size:.7rem;letter-spacing:.06em;font-weight:650;}.exercise-previous p {flex-basis:100%;margin:0;font-size:.75rem;}.training-journal .set-head {font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}.training-journal .set-grid:not(.set-head)>b {font-size:.8rem;background:var(--bg);border-radius:5px;padding:.5rem;text-align:center;}.training-journal .set-grid input {font-weight:600;text-align:center;border-color:transparent;background:var(--bg);font-size:.85rem;min-height:42px;}.training-journal .set-check {min-height:42px;min-width:42px;border-radius:6px;}.training-journal .set-check.checked {background:#d7eee3;border-color:#a2cbb8;color:#207655;}.training-journal .set-done {background:#eff8f3;}.training-journal .journal-exercise-actions {margin-top:.8rem;gap:.5rem;}.training-journal .journal-exercise-actions .btn.primary {background:var(--journal-blue);border-color:var(--journal-blue);color:white;}.training-journal .rest-timer {border-color:var(--journal-blue);background:var(--surface);border-radius:10px;box-shadow:var(--shadow);top:10px;z-index:30;}.training-journal .rest-timer b {color:var(--journal-blue);font-variant-numeric:tabular-nums;}.workout-feedback {scroll-margin-top:80px;margin-top:2rem;}
 :root[data-theme='dark'] .work-status.planned {background:#342e50;color:#d4c6ff;}:root[data-theme='dark'] .work-status.today {background:#193958;color:#aacffa;}:root[data-theme='dark'] .work-status.done {background:#203f36;color:#b1e2cd;}:root[data-theme='dark'] .work-status.review {background:#463a20;color:#efd28b;}:root[data-theme='dark'] .training-journal .set-done {background:#17372c;}
 @media(max-width:1100px){.work-board-columns,.work-board-row {grid-template-columns:minmax(180px,2fr) minmax(100px,1.1fr) minmax(85px,1fr) minmax(100px,1fr) 70px;}.work-board-row>span {padding:.65rem .4rem;}}
 @media(max-width:950px){.work-board-columns{display:none;}.work-board-row {grid-template-columns:1.5fr 1fr 1fr;}.work-board-title {grid-column:1/3;}.work-board-audience {grid-column:3;}.work-board-row>.work-phase,.work-board-row>.work-status,.work-board-row>.work-presence {min-height:45px;border-top:1px solid var(--border);}.work-board-row>.work-presence{flex-direction:row;align-items:center;gap:.4rem;}.manager-cockpit .cockpit-top-grid {grid-template-columns:1fr;}}
-@media(max-width:760px){.workspace-tabs{gap:1rem;}.workspace-tabs button{font-size:.76rem;}.manager-cockpit .workspace-title h1,.planning-workspace h1{font-size:1.65rem;}.work-board-toolbar{gap:.6rem;}.work-board-toolbar label{min-width:0;flex:1;}.work-board-toolbar label.work-board-search{flex-basis:100%;}.work-board-day-head>div{gap:.4rem;}.work-board-day-head .tiny{display:none;}.work-board-row>.work-phase{font-size:.67rem;}.work-board-row>.work-status{font-size:.68rem;}.work-board-audience small{font-size:.6rem;}.work-board-columns,.work-board-row{min-width:0;}.coach-side-panel{width:100vw;}.coach-side-panel>header,.side-panel-body{padding:1rem;}.athlete-workout-heading h1{font-size:1.6rem;}.journal-overview{gap:.6rem;}.journal-overview .journal-finish{font-size:.72rem;padding:.6rem;white-space:nowrap;}.training-journal .exercise-tracker{padding:.85rem;}.training-journal .exercise-tracker h3{font-size:.92rem;}.training-journal .exercise-tracker>.row:first-child{align-items:flex-start;}.training-journal .exercise-tracker>.row:first-child h3{flex:1;min-width:140px;}.training-journal .set-grid{gap:.35rem;}.training-journal .set-grid input{padding:.5rem .2rem;}.training-journal .rest-timer{top:62px;}.training-journal .rest-timer .btn{font-size:.7rem;padding:.45rem;}.journal-exercise-actions .btn{min-height:40px;}}
-.work-board-title>span:last-child{min-width:0;overflow-wrap:anywhere;}.work-board-caption{margin:0;padding:.6rem .85rem;border-bottom:1px solid var(--border);font-size:.66rem;color:var(--muted);}.work-phase small{font-size:.6rem;font-weight:400;margin-top:.3rem;}
+@media(max-width:760px){.workspace-tabs{gap:1rem;}.workspace-tabs button{font-size:.76rem;}.manager-cockpit .workspace-title h1,.planning-workspace h1{font-size:1.65rem;}.work-board-toolbar{gap:.6rem;}.work-board-toolbar label{min-width:0;flex:1;}.work-board-toolbar label.work-board-search{flex-basis:100%;}.work-board-day-head>div{gap:.4rem;}.work-board-day-head .tiny{display:none;}.work-board-row>.work-phase{font-size:.7rem;}.work-board-row>.work-status{font-size:.7rem;}.work-board-audience small{font-size:.7rem;}.work-board-columns,.work-board-row{min-width:0;}.coach-side-panel{width:100vw;}.coach-side-panel>header,.side-panel-body{padding:1rem;}.athlete-workout-heading h1{font-size:1.6rem;}.journal-overview{gap:.6rem;}.journal-overview .journal-finish{font-size:.72rem;padding:.6rem;white-space:nowrap;}.training-journal .exercise-tracker{padding:.85rem;}.training-journal .exercise-tracker h3{font-size:.92rem;}.training-journal .exercise-tracker>.row:first-child{align-items:flex-start;}.training-journal .exercise-tracker>.row:first-child h3{flex:1;min-width:140px;}.training-journal .set-grid{gap:.35rem;}.training-journal .set-grid input{padding:.5rem .2rem;}.training-journal .rest-timer{top:62px;}.training-journal .rest-timer .btn{font-size:.7rem;padding:.45rem;}.journal-exercise-actions .btn{min-height:40px;}}
+.work-board-title>span:last-child{min-width:0;overflow-wrap:anywhere;}.work-board-caption{margin:0;padding:.6rem .85rem;border-bottom:1px solid var(--border);font-size:.7rem;color:var(--muted);}.work-phase small{font-size:.7rem;font-weight:400;margin-top:.3rem;}
 /* Repères personnels pour les jeunes : lecture directe et icônes vectorielles. */
-.athlete-clubhouse{max-width:1020px;margin:0 auto;--athlete-accent:#3869c7;}.athlete-welcome{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.7rem 0 1.3rem;}.athlete-welcome h1{font-size:2rem;letter-spacing:-.045em;margin:.2rem 0;}.athlete-message-link{position:relative;display:grid;place-items:center;width:46px;height:46px;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);}.athlete-message-link>span{position:absolute;top:-5px;right:-5px;background:#426bc4;color:white;border-radius:20px;font-size:.65rem;padding:2px 6px;}
+.athlete-clubhouse{max-width:1020px;margin:0 auto;--athlete-accent:#3869c7;}.athlete-welcome{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.7rem 0 1.3rem;}.athlete-welcome h1{font-size:2rem;letter-spacing:-.045em;margin:.2rem 0;}.athlete-message-link{position:relative;display:grid;place-items:center;width:46px;height:46px;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);}.athlete-message-link>span{position:absolute;top:-5px;right:-5px;background:#426bc4;color:white;border-radius:20px;font-size:.7rem;padding:2px 6px;}
 .athlete-personal-goal{display:flex;align-items:center;gap:1rem;padding:1.1rem;background:var(--surface);border-radius:15px;border:1px solid var(--border);}.athlete-goal-icon{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#eaf0fd;color:#426bc4;}.athlete-personal-goal .eyebrow{color:var(--athlete-accent);margin:0 0 .25rem;}.athlete-personal-goal b{font-size:1rem;line-height:1.4;}.athlete-personal-goal small{display:block;color:var(--muted);font-size:.72rem;margin-top:.4rem;}
-.athlete-week-overview{margin:1.3rem 0;}.athlete-week-overview h2{font-size:1rem;margin:.5rem 0;}.athlete-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45rem;}.athlete-week-days>div{display:flex;align-items:center;flex-direction:column;gap:.3rem;border:1px solid var(--border);background:var(--surface);padding:.65rem .25rem;border-radius:12px;}.athlete-week-days small{font-size:.65rem;color:var(--muted);}.athlete-week-days b{font-size:1.1rem;}.athlete-week-days>div>span{height:17px;display:grid;place-items:center;color:#326a54;}.athlete-week-days i{width:6px;height:6px;border-radius:50%;background:var(--athlete-accent);}.athlete-week-days .is-today{border:2px solid var(--athlete-accent);padding:calc(.65rem - 1px) calc(.25rem - 1px);}.athlete-week-days .is-recorded{background:#edf6f0;}.week-free-mark{color:var(--muted);}
-.today-workout.youth-workout{position:relative;isolation:isolate;overflow:hidden;background:#153d56;color:white;border:0;border-radius:19px;padding:1.6rem;margin:1.4rem 0;}.youth-workout-content{position:relative;z-index:1;}.youth-workout h2{font-size:1.7rem;line-height:1.2;letter-spacing:-.035em;margin:.6rem 0;max-width:620px;}.youth-workout .eyebrow{color:#bbd7eb;}.youth-objective{font-size:.87rem;line-height:1.5;color:#deebf5;max-width:670px;}.youth-workout .btn.primary{background:#d9efb9;color:#173d31;border-color:#d9efb9;display:flex;justify-content:center;gap:.6rem;align-items:center;margin-top:1rem;}.youth-workout-preview{margin:1.1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;}.youth-workout-preview>div{display:flex;gap:.65rem;padding:.75rem;background:#ffffff0c;border:1px solid #ffffff24;border-radius:9px;}.youth-workout-preview>div>span{font-size:.65rem;color:#a9cee3;}.youth-workout-preview b{font-size:.8rem;font-weight:600;}.youth-workout-preview small{display:block;font-size:.67rem;color:#c6dbeb;margin-top:.3rem;}.youth-release{color:#c6dbeb;margin:.75rem 0 0;}.youth-no-workout{padding:1.5rem;text-align:center;}
+.athlete-week-overview{margin:1.3rem 0;}.athlete-week-overview h2{font-size:1rem;margin:.5rem 0;}.athlete-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45rem;}.athlete-week-days>div{display:flex;align-items:center;flex-direction:column;gap:.3rem;border:1px solid var(--border);background:var(--surface);padding:.65rem .25rem;border-radius:12px;}.athlete-week-days small{font-size:.7rem;color:var(--muted);}.athlete-week-days b{font-size:1.1rem;}.athlete-week-days>div>span{height:17px;display:grid;place-items:center;color:#326a54;}.athlete-week-days i{width:6px;height:6px;border-radius:50%;background:var(--athlete-accent);}.athlete-week-days .is-today{border:2px solid var(--athlete-accent);padding:calc(.65rem - 1px) calc(.25rem - 1px);}.athlete-week-days .is-recorded{background:#edf6f0;}.week-free-mark{color:var(--muted);}
+.today-workout.youth-workout{position:relative;isolation:isolate;overflow:hidden;background:#153d56;color:white;border:0;border-radius:19px;padding:1.6rem;margin:1.4rem 0;}.youth-workout-content{position:relative;z-index:1;}.youth-workout h2{font-size:1.7rem;line-height:1.2;letter-spacing:-.035em;margin:.6rem 0;max-width:620px;}.youth-workout .eyebrow{color:#bbd7eb;}.youth-objective{font-size:.87rem;line-height:1.5;color:#deebf5;max-width:670px;}.youth-workout .btn.primary{background:#d9efb9;color:#173d31;border-color:#d9efb9;display:flex;justify-content:center;gap:.6rem;align-items:center;margin-top:1rem;}.youth-workout-preview{margin:1.1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;}.youth-workout-preview>div{display:flex;gap:.65rem;padding:.75rem;background:#ffffff0c;border:1px solid #ffffff24;border-radius:9px;}.youth-workout-preview>div>span{font-size:.7rem;color:#a9cee3;}.youth-workout-preview b{font-size:.8rem;font-weight:600;}.youth-workout-preview small{display:block;font-size:.7rem;color:#c6dbeb;margin-top:.3rem;}.youth-release{color:#c6dbeb;margin:.75rem 0 0;}.youth-no-workout{padding:1.5rem;text-align:center;}
 .youth-home-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;}.youth-home-grid h2{font-size:1.05rem;}.youth-readiness>.row{margin-bottom:.7rem;color:var(--athlete-accent);}.youth-readiness>.row h2{margin:0;color:var(--text);}.youth-readiness .card{margin:0;border-radius:15px;box-shadow:none;}.youth-mark{display:flex;flex-direction:column;gap:.35rem;padding:1.15rem;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);}.youth-mark>b{font-size:2rem;letter-spacing:-.045em;color:var(--athlete-accent);}.youth-mark>small{font-size:.7rem;color:var(--muted);}.youth-coach-reply{display:block;margin:1rem 0;border-left:3px solid var(--athlete-accent);color:var(--text);}.youth-coach-reply p{font-size:.85rem;line-height:1.5;}.athlete-clubhouse .athlete-shortcuts{grid-template-columns:1fr 1fr;}.athlete-extra-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.6rem;}
-.program-cycle-review>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;}.program-cycle-review>summary>span:first-child{display:flex;flex-direction:column;gap:.4rem;}.program-review-stats{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;}.program-review-stats>span{display:flex;flex-direction:column;gap:.25rem;font-size:.72rem;color:var(--muted);}.program-review-stats b{font-size:1.4rem;color:var(--text);}.program-proposal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;}.program-proposal{border:1px solid var(--border);border-left:4px solid;border-radius:9px;padding:1rem;min-width:0;}.program-proposal-select{display:flex;gap:.75rem;align-items:flex-start;}.program-proposal-select input{margin-top:.3rem;}.program-proposal-select>span{display:flex;flex-direction:column;gap:.3rem;}.program-proposal-select small,.program-proposal-status small{font-size:.68rem;color:var(--muted);}.program-proposal-status{display:flex;align-items:flex-start;flex-direction:column;gap:.4rem;margin:.7rem 0;}.program-proposal details{font-size:.72rem;}.program-proposal details a{display:block;margin:.5rem 0;}
+.program-cycle-review>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;}.program-cycle-review>summary>span:first-child{display:flex;flex-direction:column;gap:.4rem;}.program-review-stats{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;}.program-review-stats>span{display:flex;flex-direction:column;gap:.25rem;font-size:.72rem;color:var(--muted);}.program-review-stats b{font-size:1.4rem;color:var(--text);}.program-proposal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;}.program-proposal{border:1px solid var(--border);border-left:4px solid;border-radius:9px;padding:1rem;min-width:0;}.program-proposal-select{display:flex;gap:.75rem;align-items:flex-start;}.program-proposal-select input{margin-top:.3rem;}.program-proposal-select>span{display:flex;flex-direction:column;gap:.3rem;}.program-proposal-select small,.program-proposal-status small{font-size:.7rem;color:var(--muted);}.program-proposal-status{display:flex;align-items:flex-start;flex-direction:column;gap:.4rem;margin:.7rem 0;}.program-proposal details{font-size:.72rem;}.program-proposal details a{display:block;margin:.5rem 0;}
 :root[data-theme='dark'] .athlete-goal-icon{background:#1f3559;color:#b9d2ff;}:root[data-theme='dark'] .athlete-week-days .is-recorded{background:#1f3b30;}
 @media(max-width:900px){.youth-home-grid{grid-template-columns:1fr;}.youth-workout-preview{grid-template-columns:1fr;}.program-proposal-list{grid-template-columns:1fr;}}
-@media(max-width:600px){.athlete-welcome h1{font-size:1.6rem;}.athlete-personal-goal{padding:.9rem;gap:.75rem;}.athlete-personal-goal b{font-size:.9rem;}.athlete-week-days{gap:.25rem;}.athlete-week-days small{font-size:.55rem;}.athlete-week-days b{font-size:1rem;}.athlete-week-overview>.row{flex-wrap:wrap;gap:.25rem;margin-bottom:.5rem;}.today-workout.youth-workout{padding:1.15rem;}.youth-workout h2{font-size:1.4rem;}.program-cycle-review>summary{align-items:flex-start;}.program-cycle-review>summary .pill{font-size:.6rem;}}
+@media(max-width:600px){.athlete-welcome h1{font-size:1.6rem;}.athlete-personal-goal{padding:.9rem;gap:.75rem;}.athlete-personal-goal b{font-size:.9rem;}.athlete-week-days{gap:.25rem;}.athlete-week-days small{font-size:.7rem;}.athlete-week-days b{font-size:1rem;}.athlete-week-overview>.row{flex-wrap:wrap;gap:.25rem;margin-bottom:.5rem;}.today-workout.youth-workout{padding:1.15rem;}.youth-workout h2{font-size:1.4rem;}.program-cycle-review>summary{align-items:flex-start;}.program-cycle-review>summary .pill{font-size:.7rem;}}
 @media(prefers-reduced-motion:no-preference){.athlete-week-days>div,.youth-mark,.athlete-shortcuts .card{transition:transform .16s,box-shadow .16s;}.youth-mark:hover,.athlete-shortcuts .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}.set-check.checked{animation:record-set .18s ease-out;}@keyframes record-set{from{transform:scale(.9)}to{transform:scale(1)}}}
 .youth-home-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);}.youth-home-grid>section{min-width:0;}.athlete-clubhouse .athlete-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}.athlete-clubhouse .athlete-shortcuts .card{min-width:0;padding:1rem;overflow-wrap:anywhere;}.athlete-week-days small{max-width:100%;text-align:center;line-height:1.25;}
 @media(max-width:900px){.youth-home-grid{grid-template-columns:minmax(0,1fr);}}
@@ -1236,13 +1236,13 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .macro-load-columns { display:grid;gap:5px;min-width:100%;width:max-content; }
 .macro-load-week { background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 5px;display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:0;cursor:pointer; }
 .macro-load-week.selected { border:2px solid var(--primary);padding:7px 4px; }
-.macro-load-week small { font-size:.65rem;overflow-wrap:anywhere; }
+.macro-load-week small { font-size:.7rem;overflow-wrap:anywhere; }
 .macro-bar-space { height:130px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px; }
 .macro-bar-space b { font-size:.75rem; }
 .macro-bar-space i { display:block;width:70%;border-radius:4px 4px 0 0; }
 .macro-load-week.unload { background:var(--bg); }
 .macro-load-week.unload i,.macro-bar-space i.unknown { background-image:repeating-linear-gradient(45deg,transparent 0,transparent 3px,#ffffff70 3px,#ffffff70 5px); }
-.macro-week-phase { font-size:.64rem;border-top:4px solid;padding-top:6px; }
+.macro-week-phase { font-size:.7rem;border-top:4px solid;padding-top:6px; }
 .load-shape-form { margin-top:16px; }
 .periodization-issues { display:grid;gap:10px; }
 .periodization-issues article { border-left:3px solid var(--warn);background:var(--bg);padding:12px;border-radius:8px;min-width:0; }
@@ -1262,13 +1262,13 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .content-period-bars { display:grid;gap:4px;width:max-content;min-width:100%;padding-bottom:8px; }
 .content-period-week { display:flex;flex-direction:column;gap:5px;align-items:stretch;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);padding:8px 4px;cursor:pointer;min-width:0; }
 .content-period-week.selected { border:2px solid var(--primary);padding:7px 3px; }
-.content-period-week small { font-size:.62rem;overflow-wrap:anywhere; }
+.content-period-week small { font-size:.7rem;overflow-wrap:anywhere; }
 .content-period-week > small:first-child { color:var(--warn); }
 .content-period-plot { display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:140px;gap:5px; }
 .content-period-plot b { font-size:.72rem; }
 .content-period-plot i { display:block;width:70%;border-radius:4px 4px 0 0; }
 .content-period-week.partial i { background-image:repeating-linear-gradient(45deg,transparent 0,transparent 3px,#ffffff80 3px,#ffffff80 5px); }
-.content-period-phase { border-top:4px solid;padding-top:6px;min-height:35px;font-size:.61rem; }
+.content-period-phase { border-top:4px solid;padding-top:6px;min-height:35px;font-size:.7rem; }
 .content-period-detail { border-top:1px solid var(--border);padding-top:16px; }
 .content-session-list { display:grid;gap:10px;margin:16px 0; }
 .content-session-list article { display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border);padding:12px;border-radius:10px;min-width:0; }
@@ -1280,8 +1280,8 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .content-adjustment-draft { border:1px solid var(--border);border-radius:10px;padding:12px;margin:16px 0; }
 .season-scenarios { margin-top:20px; }
 @media(max-width:650px){.content-period-toolbar{grid-template-columns:minmax(0,1fr)}.content-session-list article{flex-direction:column;align-items:stretch}.content-period-summary{gap:6px}.content-period-summary span{padding:6px;font-size:.7rem}}
-.content-period-phase { overflow-wrap:anywhere;font-size:.57rem; }
-.content-period-plot b { font-size:.64rem;overflow-wrap:anywhere; }
+.content-period-phase { overflow-wrap:anywhere;font-size:.7rem; }
+.content-period-plot b { font-size:.7rem;overflow-wrap:anywhere; }
 .content-dose-signals { padding:10px 12px;background:var(--bg);border-radius:8px;margin:12px 0; }
 .season-frame-settings { grid-column:2/-1;min-width:0; }
 .season-frame-settings summary { padding:10px;cursor:pointer; }
@@ -1294,12 +1294,12 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .period-overview-grid { display:grid;gap:5px 3px;width:100%;align-items:stretch; }
 .period-grid-fragment { display:contents; }
 .period-row-label { font-size:.77rem;display:flex;flex-direction:column;justify-content:center;padding:4px 10px 4px 0; }
-.period-row-label small { display:block;font-size:.63rem;font-weight:400;color:var(--muted);margin-top:3px; }
+.period-row-label small { display:block;font-size:.7rem;font-weight:400;color:var(--muted);margin-top:3px; }
 .period-axis-label { font-weight:700; }
 .period-month { text-align:center;color:var(--muted);font-size:.72rem;padding:4px; }
 .period-phase-span { min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:6px;color:#fff;padding:5px;min-width:0;cursor:pointer;overflow:hidden; }
 .period-phase-span b { font-size:.74rem;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis; }
-.period-phase-span small { font-size:.65rem; }
+.period-phase-span small { font-size:.7rem; }
 .period-phase-span.unresolved { color:var(--muted); }
 .period-phase-span.partial { background-image:repeating-linear-gradient(45deg,transparent 0,transparent 7px,#ffffff22 7px,#ffffff22 9px); }
 .period-section-label { padding-top:16px;font-weight:700; }
@@ -1307,17 +1307,17 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 .period-work-cell { border:0;border-radius:3px;min-height:15px;height:15px;align-self:center;background:var(--border);opacity:.45;cursor:pointer;padding:0; }
 .period-work-cell.present { opacity:1; }
 .period-work-cell:hover,.period-phase-span:hover { filter:brightness(1.15); }
-.period-context-cell { font-size:.55rem;line-height:1;align-self:center;color:var(--warn);text-align:center;overflow:hidden; }
-.period-events-label { color:var(--muted);font-size:.65rem; }
+.period-context-cell { font-size:.7rem;line-height:1;align-self:center;color:var(--warn);text-align:center;overflow:hidden; }
+.period-events-label { color:var(--muted);font-size:.7rem; }
 .period-charge-label { align-self:start;padding-top:20px;font-weight:650; }
 .period-load-cell { height:160px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--text);padding:4px 1px 0;cursor:pointer;min-width:0; }
 .period-load-cell.selected { border-bottom-color:var(--primary); }
 .period-load-cell i { width:80%;max-width:36px;min-width:8px;background:#6f94c8;border-radius:4px 4px 0 0; }
 .period-load-cell.light i { background:#41ad93; }
 .period-load-cell.partial i { background-image:repeating-linear-gradient(45deg,transparent 0,transparent 3px,#ffffff70 3px,#ffffff70 5px); }
-.period-load-value { font-size:.62rem;overflow-wrap:anywhere; }
-.period-load-cell small { min-height:25px;text-align:center;font-size:.58rem;color:var(--muted); }
-.period-overview-legend { display:flex;flex-wrap:wrap;gap:12px;font-size:.68rem;margin:12px 0; }
+.period-load-value { font-size:.7rem;overflow-wrap:anywhere; }
+.period-load-cell small { min-height:25px;text-align:center;font-size:.7rem;color:var(--muted); }
+.period-overview-legend { display:flex;flex-wrap:wrap;gap:12px;font-size:.7rem;margin:12px 0; }
 .period-overview-legend span { display:flex;gap:5px;align-items:center; }
 .period-overview-legend i { width:9px;height:9px;border-radius:2px; }
 .load-blue { background:#6f94c8; }.load-green { background:#41ad93; }.load-partial { background:repeating-linear-gradient(45deg,#6f94c8 0,#6f94c8 2px,#ffffff80 2px,#ffffff80 4px); }
@@ -1325,7 +1325,7 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 @media(max-width:650px){.period-measure-toolbar{align-items:stretch;flex-direction:column;gap:8px}.period-measure-toolbar .field{max-width:none}.period-overview{padding:10px}}
 .period-intent-cell,.period-observed-cell { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:40px;padding:4px 1px;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text);cursor:pointer; }
 .period-intent-cell b,.period-observed-cell b { font-size:1rem; }
-.period-intent-cell small,.period-observed-cell small { font-size:.57rem;overflow-wrap:anywhere; }
+.period-intent-cell small,.period-observed-cell small { font-size:.7rem;overflow-wrap:anywhere; }
 .period-intent-cell.increase { color:#62a6db; }.period-intent-cell.decrease { color:#c59b54; }.period-intent-cell.unload { color:#45ad96; }.period-intent-cell.coach { border-color:var(--primary); }
 .period-observed-cell.attention { color:var(--warn);border-color:var(--warn);background:var(--warn-soft); }
 .weekly-dynamic-review { border:1px solid var(--border);border-radius:10px;padding:12px;margin:14px 0; }
@@ -1336,8 +1336,8 @@ details.section-fold > summary { cursor: pointer; font-weight: 700; padding: 0.5
 /* ===== Style « Monday / Hevy » : pastilles de statut, lignes compactes, grande carte de séance ===== */
 .status { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; padding: 0.18rem 0.55rem; border-radius: 6px;
   font-size: 0.75rem; font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
-.status.green { background: #00a35c; } .status.orange { background: #f2a100; } .status.red { background: #e2445c; }
-.status.blue { background: #3d7bf7; } .status.grey { background: color-mix(in srgb, var(--muted) 22%, var(--surface)); color: var(--text); }
+.status.green { background: #007a45; } .status.orange { background: #a35200; } .status.red { background: #c62f45; } /* texte blanc ≥ 5:1 */
+.status.blue { background: #2f62d1; } .status.grey { background: color-mix(in srgb, var(--muted) 22%, var(--surface)); color: var(--text); }
 .today-head { margin: 0.2rem 0 0.8rem; }
 .today-head h1 { font-size: 2rem; margin: 0; letter-spacing: -0.02em; }
 .today-head .eyebrow { text-transform: none; letter-spacing: 0.04em; }
@@ -1419,8 +1419,8 @@ i.grey, .group-dot.grey { background: color-mix(in srgb, var(--muted) 55%, var(-
 .charge-chart button.is-holiday { background: color-mix(in srgb, var(--muted) 12%, transparent); }
 .charge-chart button.is-current { outline: 2px solid var(--primary); outline-offset: -1px; }
 .charge-chart i { width: 10px; border-radius: 3px 3px 0 0; }
-.charge-chart small { position: absolute; bottom: 2px; font-size: 0.55rem; color: var(--muted); }
-.charge-chart em { position: absolute; top: 0; font-style: normal; font-size: 0.6rem; color: #e2445c; }
+.charge-chart small { position: absolute; bottom: 2px; font-size: .7rem; color: var(--muted); }
+.charge-chart em { position: absolute; top: 0; font-style: normal; font-size: .7rem; color: #e2445c; }
 .season-hero { background: linear-gradient(140deg, #14213a, #3d7bf7 160%); }
 .micro-days li { padding: 0.2rem 0; font-size: 0.85rem; }
 .micro-days span { display: inline-block; width: 2.4rem; }
@@ -1447,3 +1447,21 @@ i.grey, .group-dot.grey { background: color-mix(in srgb, var(--muted) 55%, var(-
 .source-table th, .source-table td { border: 1px solid var(--border); padding: .35rem .5rem; text-align: left; vertical-align: top; min-width: 7rem; max-width: 22rem; white-space: pre-wrap; }
 .source-table th { background: var(--bg); font-weight: 650; position: sticky; top: 0; }
 .source-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bg) 50%, transparent); }
+
+/* Lecture de la séance par l'athlète : grande, aérée, une partie après l'autre */
+.session-reading { font-size: 1rem; }
+.session-reading .block-view { padding: .25rem 0 .6rem; border-bottom: 1px solid var(--border); }
+.session-reading .block-view:last-of-type { border-bottom: 0; }
+.session-reading h3 { display: flex; align-items: center; gap: .5rem; font-size: .95rem; margin: .6rem 0 .4rem; }
+.reading-index { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: .8rem; letter-spacing: 0; }
+.session-reading ul { list-style: none; padding-left: 0; }
+.session-reading li { margin: .55rem 0; line-height: 1.4; }
+.session-reading li > strong { display: block; }
+.session-reading .item-summary { display: block; color: var(--text); }
+.privacy-note { background: var(--info-soft); color: var(--text); border-radius: 8px; padding: .55rem .7rem; font-size: .9rem; margin: 0 0 .75rem; }
+.hero-part { margin: .6rem 0 .1rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+
+/* Couleur principale lisible : vert du club assombri (≥ 5:1 sur fond clair) ou couleur de l'athlète ajustée (lib/athlete.ts) */
+:root { --primary: var(--accent-light, #177a22); }
+:root[data-theme='dark'] { --primary: var(--accent-dark, #3fbf4d); }
+.training-journal .workout-prescription { color: var(--text); }

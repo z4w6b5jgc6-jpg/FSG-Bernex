@@ -61,9 +61,10 @@ export function createSupabaseApi(url: string, key: string): Api {
       const { data } = await sb.auth.getSession()
       const email = data.session?.user.email
       if (!email) return null
+      const firstName = (data.session?.user.user_metadata?.first_name as string | undefined) ?? ''
       const who = check(await sb.rpc('whoami')) as Omit<Me, 'email'>
       const { data: privacy } = await sb.rpc('my_privacy_policy')
-      return { email, ...who, settings: { ...who.settings, privacy: privacy ?? undefined } }
+      return { email, first_name: firstName, ...who, settings: { ...who.settings, privacy: privacy ?? undefined } }
     },
     onAuthChange(cb) {
       const { data } = sb.auth.onAuthStateChange((event) => {
@@ -85,6 +86,16 @@ export function createSupabaseApi(url: string, key: string): Api {
     },
     async signOut() {
       await sb.auth.signOut()
+    },
+    async setFirstName(name) {
+      const { error } = await sb.auth.updateUser({ data: { first_name: name.trim().slice(0, 40) } })
+      if (error) fail(error.message)
+    },
+    async sessionPreviews() {
+      const { data, error } = await sb.rpc('my_session_previews')
+      // base sans le script 6 : pas d'aperçu, l'app fonctionne comme avant
+      if (error) return []
+      return (data ?? []) as import('../types').SessionPreview[]
     },
     async updatePassword(password) {
       const { error } = await sb.auth.updateUser({ password })

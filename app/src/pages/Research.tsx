@@ -30,7 +30,7 @@ export function Research() {
 
   return (
     <div>
-      <h1>Sources de l’IA</h1>
+      <h1>Références de l’IA</h1>
       <p className="small muted">L’Assistant et « Améliorer une séance » s’appuient sur ces références (les {MAX_LIBRARY} plus récentes de ta bibliothèque, plus les fiches de base).</p>
 
       <h2 className="section-title">Ma bibliothèque <span className="count">{lib.length}</span></h2>

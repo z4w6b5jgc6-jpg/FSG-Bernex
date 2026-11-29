@@ -66,7 +66,8 @@ const COACH_NAV: NavItem[] = [
   { to: '/messages', label: 'Messages', icon: 'message' },
   { to: '/plus', label: 'Plus', icon: 'list' },
 ]
-const COACH_TOPNAV: NavItem[] = [...COACH_NAV.slice(0, 4), ...MORE_ITEMS.map(({ to, label, icon }) => ({ to, label, icon }))]
+// Sur iPad / ordinateur : les pages les plus utilisées, le reste dans « Plus » (menu court et lisible)
+const COACH_TOPNAV: NavItem[] = [...COACH_NAV.slice(0, 4), ...MORE_ITEMS.filter((m) => ['/seances', '/saison', '/tests'].includes(m.to)).map(({ to, label, icon }) => ({ to, label, icon })), COACH_NAV[4]]
 
 const ATHLETE_NAV: NavItem[] = [
   { to: '/', label: 'Accueil', icon: 'home' },

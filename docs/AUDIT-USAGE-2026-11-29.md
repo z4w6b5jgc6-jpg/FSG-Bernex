@@ -116,3 +116,27 @@ Méthode :
 | 2 | Échelles et boutons annoncés correctement par le lecteur d'écran | Accessible aux malvoyants |
 | 3 | Menu regroupé, « Références de l'IA », un seul bouton Importer | Plus simple pour les coachs |
 | 3 | Prénom du coach dans les messages ; aperçu de l'accueil sur le corps de séance | Finitions |
+
+## 8. Suivi des corrections (29 novembre 2026)
+
+Toutes les actions du plan sont faites. Côté base : script **6** (`supabase/migration-usage-2026.sql`, repris dans `schema.sql`).
+
+| Point | Correction | Mesure après correction |
+|---|---|---|
+| V1 Visibilité | Titre, type et durée de chaque séance visibles par l'athlète avant l'ouverture (fonction `my_session_previews`). Le détail et la note restent soumis à la règle du groupe (Réglages). | Liste « Mes séances » et accueil avec les vrais titres |
+| V2 Aperçu de l'accueil | Montre le corps de séance (pas l'échauffement), avec le type, la durée et « + N autres exercices ». | — |
+| V3 Athlète sans groupe | Message « Ton coach doit encore te placer dans un groupe ». | — |
+| L1 Lisibilité | Onglet **Programme** par défaut : une liste par partie numérotée, en grand. Onglet **Noter mes séries** : seulement les exercices où noter a un sens (échauffement, footing et étirements masqués, avec « Tout afficher »), et « Dernière fois » affiché seulement s'il existe. | Page séance : **7 665 → 3 164 px** (avec le formulaire de retour), **64 → 2 champs** à l'ouverture |
+| L2 Consignes en clair | « 3 fois 150 m à 90 % · récupération 6 min », « 4 séries de 6 répétitions à 40 kg » (`lib/plainText.ts`). | Tests automatiques |
+| L3 Jargon | « Charge … UA » masqué côté athlète ; « Difficulté » au lieu d'« Effort » ; explication de la VMA sous les allures personnelles. | — |
+| A1 à A3 Contraste et taille | Gris du texte à 5,4:1 ; pastilles à au moins 5:1 ; vert du club assombri ; plus aucun texte sous 11 px (12 px sur le parcours athlète) ; couleurs choisies par l'athlète ajustées automatiquement pour rester lisibles, en mode clair et sombre. | axe-core WCAG 2 AA : **0 erreur** sur accueil, séances, séance, onglet de saisie, en clair et en sombre, même avec la couleur jaune |
+| A4 Lecteur d'écran | Échelles annoncées avec leur question et la valeur choisie (`radiogroup`), boutons Oui/Non et récupération avec leur état. | — |
+| R1 Confidentialité | « 🔒 Ton retour est visible seulement par tes coachs » en tête du formulaire. | — |
+| R2 Hors réseau | Brouillon du retour et des séries gardé sur l'appareil ; renvoi automatique du retour au retour du réseau ; message clair. | — |
+| R3 Nom du coach | Champ « Mon prénom, affiché aux athlètes » dans Réglages ; utilisé par la base pour signer les messages. | Test de base |
+| C1 Menu | 13 → **8** entrées sur iPad (Aujourd'hui, Planning, Athlètes, Messages, Séances, Saison, Tests, Plus). | — |
+| C2 Deux « Sources » | « Références de l'IA » (publications) et « Sources importées » (fichiers), toutes deux dans « Plus ». | — |
+| C3 Import | « Importer des séances » reconnaît un plan à temps cibles et renvoie vers Temps cibles ; lien inverse depuis Temps cibles. | — |
+| C4 Ancienne version | Hors code : utiliser uniquement `fsg-bernex-athle.pages.dev`. | — |
+| C5 Connexion iPhone/iPad | Écran « Nouveau mot de passe » et explication Safari / app installée (pull request #4). | — |
+| Fiabilité | 191 tests, plus 79 et 85 vérifications de base. Suivi des erreurs en production : non mis en place (demande un service externe). | — |

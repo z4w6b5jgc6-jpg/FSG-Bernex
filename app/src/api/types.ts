@@ -15,6 +15,10 @@ export interface Api {
   signUp(email: string, password: string): Promise<boolean>
   signOut(): Promise<void>
   resetPassword(email: string): Promise<void>
+  /** Prénom du coach affiché aux athlètes dans les messages */
+  setFirstName(name: string): Promise<void>
+  /** Athlète : titre, type et durée de ses séances, même avant l'ouverture du contenu */
+  sessionPreviews(): Promise<import('../types').SessionPreview[]>
   /** Nouveau mot de passe pour le compte connecté (après le lien « Mot de passe oublié », ou depuis les réglages) */
   updatePassword(password: string): Promise<void>
 

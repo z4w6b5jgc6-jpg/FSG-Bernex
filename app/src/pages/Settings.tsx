@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { BackLink } from '../components/BackLink'
 import { DevicePrefs } from '../components/DevicePrefs'
+import { CoachName } from '../components/CoachName'
 import { TrainingInfo } from '../components/TrainingInfo'
 import { Field } from '../components/ui'
 import { api } from '../api'
@@ -56,6 +57,7 @@ export function Settings() {
       <h1>Réglages de mon espace</h1>
       <p><Link className="btn" to="/confidentialite">Confidentialité, consentements et exports</Link></p>
       {me && <DevicePrefs email={me.email} />}
+      <CoachName />
 
       <TrainingInfo />
 

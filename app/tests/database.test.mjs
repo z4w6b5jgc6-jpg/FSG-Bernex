@@ -8,11 +8,11 @@ let checks=0
 const expectFailure=async(fn)=>{let failed=false;try{await fn()}catch{failed=true}assert.equal(failed,true);checks++}
 const act=async uid=>{await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[uid??'']);await db.exec(`set role ${uid?'authenticated':'anon'}`)}
 try{
-await db.exec(`create role authenticated;create role anon;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;grant usage on schema public,auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;`)
+await db.exec(`create role authenticated;create role anon;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,raw_user_meta_data jsonb not null default '{}');create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;grant usage on schema public,auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;`)
 // Stockage Supabase simplifié (buckets, objets, dossiers) pour vérifier les règles d'accès aux fichiers importés
 await db.exec(`create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint);create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name,'/'))[1:array_length(string_to_array(name,'/'),1)-1] $$;grant usage on schema storage to authenticated,anon;grant select,insert,delete on storage.objects to authenticated;grant execute on function storage.foldername(text) to authenticated;`)
 let schema=await readFile(new URL('../../supabase/schema.sql',import.meta.url),'utf8');
-for(const file of ['migration-securite-2026.sql','migration-imports-2026.sql']){const text=await readFile(new URL('../../supabase/'+file,import.meta.url),'utf8');assert.ok(schema.includes(text.split('begin;\n')[1].split('commit;')[0].trim()),'schema.sql doit reprendre '+file);checks++}
+for(const file of ['migration-securite-2026.sql','migration-imports-2026.sql','migration-usage-2026.sql']){const text=await readFile(new URL('../../supabase/'+file,import.meta.url),'utf8');assert.ok(schema.includes(text.split('begin;\n')[1].split('commit;')[0].trim()),'schema.sql doit reprendre '+file);checks++}
 schema=schema.replace('create extension if not exists pgcrypto;','')
 if(process.env.COACH_DB_UPGRADE==='1'){
  const original=(await readFile(new URL('./fixtures/schema-original.sql',import.meta.url),'utf8')).replace('create extension if not exists pgcrypto;','')
@@ -29,13 +29,13 @@ if(process.env.COACH_DB_UPGRADE==='1'){
  await db.query("insert into records(id,athlete_id,event,mark,date) values($1,$2,'100 m','12.80 s','2026-10-18')",[legacy.record,legacy.athlete])
  const snapshots=[]
  for(const [table,key]of[['groups','group'],['athletes','athlete'],['sessions','session'],['assignments','assignment'],['feedback','feedback'],['records','record']])snapshots.push({table,key,row:(await db.query('select * from '+table+' where id=$1',[legacy[key]])).rows[0]})
- for(let repeat=0;repeat<2;repeat++)for(const file of ['migration-season-2027.sql','migration-complete-2027.sql','migration-light-2027.sql','migration-securite-2026.sql','migration-imports-2026.sql'])await db.exec(await readFile(new URL('../../supabase/'+file,import.meta.url),'utf8'))
+ for(let repeat=0;repeat<2;repeat++)for(const file of ['migration-season-2027.sql','migration-complete-2027.sql','migration-light-2027.sql','migration-securite-2026.sql','migration-imports-2026.sql','migration-usage-2026.sql'])await db.exec(await readFile(new URL('../../supabase/'+file,import.meta.url),'utf8'))
  for(const before of snapshots){const after=(await db.query('select * from '+before.table+' where id=$1',[legacy[before.key]])).rows[0];for(const key of Object.keys(before.row))assert.deepEqual(after[key],before.row[key],before.table+'.'+key);checks++}
  await db.query("select set_config('request.jwt.claim.sub','',false)")
 }else{
  await db.exec(schema)
  await db.exec(schema) // idempotence of full schema
- for(const file of ['migration-securite-2026.sql','migration-imports-2026.sql'])await db.exec(await readFile(new URL('../../supabase/'+file,import.meta.url),'utf8')) // scripts 4 et 5 rejouables sur une base à jour
+ for(const file of ['migration-securite-2026.sql','migration-imports-2026.sql','migration-usage-2026.sql'])await db.exec(await readFile(new URL('../../supabase/'+file,import.meta.url),'utf8')) // scripts 4 et 5 rejouables sur une base à jour
 }
 await db.exec('grant select,insert,update,delete on all tables in schema public to authenticated,anon')
 for(const [uid,email] of [[coach,'coach@demo.ch'],[otherCoach,'other@demo.ch'],[user,'ath@demo.ch'],[otherUser,'otherath@demo.ch'],[unassignedUser,'unassigned@demo.ch'],[newUser,'new@demo.ch']])await db.query('insert into auth.users values($1,$2,now())',[uid,email])
@@ -164,5 +164,13 @@ await act(coach);await db.query("insert into storage.objects(bucket_id,name) val
 await expectFailure(()=>db.query("insert into storage.objects(bucket_id,name) values('imports',$1)",[otherCoach+'/intrus.docx']))
 await act(otherCoach);assert.equal((await db.query("select * from storage.objects where bucket_id='imports'")).rows.length,0);checks++
 await act(user);assert.equal((await db.query("select * from storage.objects where bucket_id='imports'")).rows.length,0);checks++
+// 10. Aperçu des séances à venir : titre visible avant l'ouverture, seulement pour ses propres séances
+await act(user);const previews=(await db.query('select * from my_session_previews()')).rows
+assert.ok(previews.some(r=>r.assignment_id===future&&r.title==='Séance'));checks++
+await act(otherUser);assert.equal((await db.query('select * from my_session_previews() where assignment_id=$1',[future])).rows.length,0);checks++
+await act(coach);assert.equal((await db.query('select * from my_session_previews()')).rows.length,0);checks++
+// 11. Prénom du coach dans les messages
+await su();await db.query(`update auth.users set raw_user_meta_data='{"first_name":"Walter"}' where id=$1`,[coach])
+await act(coach);assert.equal((await db.query("insert into messages(assignment_id,athlete_id,body) values($1,$2,'Bravo') returning author",[assignment,ath])).rows[0].author,'Walter');checks++
 console.log(`Database checks: ${checks} passed; ${process.env.COACH_DB_UPGRADE==='1'?'original schema upgraded and migrations reapplied':'full schema reapplied'} successfully.`)
 }catch(e){console.error('DATABASE TEST FAILURE',e.message,e.position??'');process.exitCode=1}finally{await db.close()}

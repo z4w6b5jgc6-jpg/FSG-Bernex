@@ -67,10 +67,10 @@ export function WellnessCheckin({ athleteId }: { athleteId: string }) {
           ))}
         </div>
       </div>
-      <div className="field"><span className="field-label">Qualité du sommeil (1 = très mauvaise, 5 = très bonne)</span><Scale min={1} max={5} value={w.sleep_quality ?? null} onChange={(v) => set({ sleep_quality: v })} labels={SLEEPQ} /></div>
-      <div className="field"><span className="field-label">Énergie (1 = vide, 5 = pleine)</span><Scale min={1} max={5} value={w.energy ?? null} onChange={(v) => set({ energy: v })} labels={ENERGY} /></div>
-      <div className="field"><span className="field-label">Courbatures / douleurs (1 = aucune, 5 = très fortes)</span><Scale min={1} max={5} value={w.soreness ?? null} onChange={(v) => set({ soreness: v })} labels={SORENESS} /></div>
-      <div className="field"><span className="field-label">Stress, école, vie perso (1 = aucun, 5 = très élevé)</span><Scale min={1} max={5} value={w.stress ?? null} onChange={(v) => set({ stress: v })} labels={STRESS} /></div>
+      <div className="field"><span className="field-label">Qualité du sommeil (1 = très mauvaise, 5 = très bonne)</span><Scale label="Qualité du sommeil" min={1} max={5} value={w.sleep_quality ?? null} onChange={(v) => set({ sleep_quality: v })} labels={SLEEPQ} /></div>
+      <div className="field"><span className="field-label">Énergie (1 = vide, 5 = pleine)</span><Scale label="Énergie" min={1} max={5} value={w.energy ?? null} onChange={(v) => set({ energy: v })} labels={ENERGY} /></div>
+      <div className="field"><span className="field-label">Courbatures / douleurs (1 = aucune, 5 = très fortes)</span><Scale label="Courbatures / douleurs" min={1} max={5} value={w.soreness ?? null} onChange={(v) => set({ soreness: v })} labels={SORENESS} /></div>
+      <div className="field"><span className="field-label">Stress, école, vie perso (1 = aucun, 5 = très élevé)</span><Scale label="Stress, école, vie perso" min={1} max={5} value={w.stress ?? null} onChange={(v) => set({ stress: v })} labels={STRESS} /></div>
       <div className="row gap">
         <button className="btn primary" onClick={submit} disabled={busy || w.sleep_hours == null || w.energy == null}>Valider</button>
         {existing && <button className="btn ghost" onClick={() => setEditing(false)}>Annuler</button>}

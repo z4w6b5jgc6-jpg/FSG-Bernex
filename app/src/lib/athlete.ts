@@ -8,12 +8,28 @@ export const CLUB_COLOR = '#1a8526'
 const LEGACY_DEFAULT = '#e85d04'
 export const ACCENTS = [CLUB_COLOR, '#ea580c', '#dc2626', '#db2777', '#7c3aed', '#2563eb', '#0891b2', '#059669', '#16a34a', '#ca8a04', '#475569']
 
-/** Applique la couleur choisie par l'athlète à toute l'app */
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+const lum = ([r, g, b]: number[]) => { const f = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
+const contrast = (a: number[], b: number[]) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+const hex = (c: number[]) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('')
+
+/** Couleur ajustée (même teinte, plus foncée ou plus claire) pour que le texte reste lisible :
+ *  contraste ≥ 4,6:1 avec le blanc en mode clair, avec le fond sombre en mode sombre (WCAG AA) */
+export function readableAccent(color: string, mode: 'light' | 'dark'): string {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return color
+  const ref = mode === 'light' ? [238, 241, 244] : [11, 17, 32]
+  let c = rgb(color)
+  for (let i = 0; i < 40 && contrast(c, ref) < 4.6; i++) c = mode === 'light' ? c.map((v) => v * 0.94) : c.map((v) => v + (255 - v) * 0.08)
+  return hex(c)
+}
+
+/** Applique la couleur choisie par l'athlète à toute l'app (ajustée pour rester lisible) */
 export function applyAccent(color: string | null) {
   const root = document.documentElement
   const custom = color && color !== LEGACY_DEFAULT && color !== CLUB_COLOR ? color : null
-  if (custom) root.style.setProperty('--primary', custom)
-  else root.style.removeProperty('--primary')
+  root.style.removeProperty('--primary')
+  if (custom) { root.style.setProperty('--accent-light', readableAccent(custom, 'light')); root.style.setProperty('--accent-dark', readableAccent(custom, 'dark')) }
+  else { root.style.removeProperty('--accent-light'); root.style.removeProperty('--accent-dark') }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', custom ?? '#22a02f')
 }
 

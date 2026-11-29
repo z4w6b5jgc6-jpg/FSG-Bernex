@@ -186,6 +186,16 @@ export function createDemoApi(): Api {
       setEmail(null)
     },
     async updatePassword() {},
+    async setFirstName() {},
+    async sessionPreviews() {
+      db = load()
+      const me = myAthlete()
+      if (!me) return []
+      return db.assignments.filter((a) => athletesFor(a, [me]).length > 0).flatMap((a) => {
+        const s = db.sessions.find((x) => x.id === a.session_id)
+        return s ? [{ assignment_id: a.id, title: s.title, focus: s.focus, duration_min: s.duration_min }] : []
+      })
+    },
     async resetPassword() {
       /* rien à faire en démo */
     },
