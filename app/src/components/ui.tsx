@@ -35,21 +35,26 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export function Scale({
-  value, onChange, min, max, labels,
+  value, onChange, min, max, labels, label,
 }: {
   value: number | null
   onChange: (v: number) => void
   min: number
   max: number
   labels?: Record<number, string>
+  /** question posée, annoncée par les lecteurs d'écran */
+  label?: string
 }) {
   const values = Array.from({ length: max - min + 1 }, (_, i) => min + i)
   return (
-    <div className="scale">
+    <div className="scale" role="radiogroup" aria-label={label}>
       {values.map((v) => (
         <button
           type="button"
           key={v}
+          role="radio"
+          aria-checked={value === v}
+          aria-label={labels?.[v] ? `${v} : ${labels[v]}` : String(v)}
           className={`scale-btn ${value === v ? 'active' : ''}`}
           onClick={() => onChange(v)}
           title={labels?.[v]}

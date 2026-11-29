@@ -18,6 +18,7 @@ import {confirmedStrengthCircuit} from '../data/strengthCircuit'
 import {SessionIllustrations} from '../components/SessionIllustrations'
 import { noteOf, saveNote, splitRemarks } from '../lib/notes'
 import { recordImport } from '../lib/importArchive'
+import { planFromWorkbook } from '../lib/mondayExcel'
 import { sheetText,looksLikePlan,extractTargets } from '../lib/smartImport'
 import { planOf, targetLabel } from '../lib/targets'
 import type { Assignment, Block, Session, SessionIllustration } from '../types'
@@ -47,6 +48,8 @@ export function ImportSessions() {
   const [filename,setFilename]=useState('Texte collé')
   // fichier d'origine, conservé dans « Sources importées » au moment de l'import
   const [sourceFile,setSourceFile]=useState<File|null>(null)
+  // classeur reconnu comme plan à temps cibles : à importer plutôt dans Temps cibles
+  const [mondayPlan,setMondayPlan]=useState(false)
   const [commonBlocks,setCommonBlocks]=useState<Block[]>([])
   const [circuit,setCircuit]=useState('confirmed')
   const [mediaWarnings,setMediaWarnings]=useState<string[]>([])
@@ -106,7 +109,7 @@ export function ImportSessions() {
     const request=++fileRequest.current
     setErr(null)
     setSkipped([]);setRows(null);setSourceText('');setCommonBlocks([]);setMediaWarnings([]);setReviewed(false);setPlan(false);setRefresh(false)
-    setFilename(file.name);setSourceFile(file)
+    setFilename(file.name);setSourceFile(file);setMondayPlan(false)
     if(file.size>5*1024*1024)return setErr('Le fichier dépasse 5 Mo. Extrais les feuilles ou pages du programme utiles avant import.')
     try {
       if (/\.docx$/i.test(file.name)) { const data=await file.arrayBuffer();if(request!==fileRequest.current)return;const content=docxContent(data);setMediaWarnings(content.warnings);setSourceText(content.lines.join('\n'));const found=parseSessions(docxTables(data))??parsePlanGrid(docxTables(data),base);if(found?.length){if(Object.keys(content.images).length)setMediaWarnings([...content.warnings,'Illustrations d’un tableau Word à rattacher manuellement : elles ne sont pas associées automatiquement à une ligne.']);return show(found)}const name=base==='Séance'?file.name.match(/longueur|sprint|demi.fond|lancers|haies/i)?.[0]:undefined;const titleBase=name?name.charAt(0).toUpperCase()+name.slice(1):base;if(name)setBase(titleBase);return fromText(content.lines,content.images,titleBase) }
@@ -115,6 +118,7 @@ export function ImportSessions() {
       const imageCount=spreadsheetImageCount(await file.arrayBuffer());if(request!==fileRequest.current)return
       if(imageCount)setMediaWarnings([`${imageCount} illustration(s) dans ce classeur : l’import Excel lit les exercices et consignes ; utilise le Word pour récupérer les images.`])
       const input = sheets.map((s) => ({ name: s.sheet, rows: s.data as Cell[][] }))
+      setMondayPlan(!!planFromWorkbook(input))
       setSourceText(input.filter(looksLikePlan).map(sheetText).join('\n'))
       // Une ligne par exercice, sinon plan en grille (une ligne par séance, une colonne par partie)
       const found = parseSessions(input) ?? parsePlanGrid(input, base)
@@ -247,6 +251,7 @@ export function ImportSessions() {
         <a className="small muted" href="/modele-seances.xlsx" download="modele-seances.xlsx">Ouvrir le modèle dans Fichiers ou Excel</a>
         {err && <div className="alert warn">{err}</div>}
         <p className="small muted">Lecture dans le navigateur, sans IA externe. Vérifie les dates, les groupes et les consignes dans l’aperçu avant l’import. Un document non reconnu doit être remis en forme selon les exemples ci-dessus.</p>
+        {mondayPlan&&<div className="alert info"><b>Ce classeur est un plan à temps cibles</b> (sous-groupes, temps à réaliser par athlète). Pour garder les temps cibles de chaque athlète, importe-le dans <Link to="/lundi/import">Temps cibles → Importer</Link>. Sinon, continue ici : les séances seront importées sans les temps cibles.</div>}
         {sourceText&&<details><summary>Vérifier le texte extrait du document</summary><pre className="import-source">{sourceText}</pre></details>}
         {skipped.length > 0 && (
           <details className="alert info small">

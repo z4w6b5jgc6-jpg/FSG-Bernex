@@ -8,13 +8,14 @@ import { actualLoad } from '../lib/season'
 import { Thread } from './Thread'
 import { FATIGUE_TEXT, MOOD_TEXT, RECOVERY_TEXT, RPE_LABELS, rpeClass } from './ui'
 
-export function FeedbackScores({ fb }: { fb: Pick<Feedback, 'completed' | 'rpe' | 'fatigue' | 'mood' | 'recovery_fit' | 'duration_min'> }) {
+/** athlete : vue de l'athlète, sans la charge en unités arbitraires (UA), notion réservée aux coachs */
+export function FeedbackScores({ fb, athlete = false }: { fb: Pick<Feedback, 'completed' | 'rpe' | 'fatigue' | 'mood' | 'recovery_fit' | 'duration_min'>; athlete?: boolean }) {
   return (
     <div className="scores">
       {!fb.completed && <span className="pill danger">Séance non faite</span>}
       {fb.duration_min != null && <span className="pill">{fb.duration_min} min réalisées</span>}
-      {fb.completed && actualLoad(fb) != null && <span className="pill">Charge {actualLoad(fb)} UA</span>}
-      {fb.rpe != null && <span className={`pill ${rpeClass(fb.rpe)}`} title={RPE_LABELS[fb.rpe]}>Effort {fb.rpe}/10</span>}
+      {!athlete && fb.completed && actualLoad(fb) != null && <span className="pill">Charge {actualLoad(fb)} UA</span>}
+      {fb.rpe != null && <span className={`pill ${rpeClass(fb.rpe)}`} title={RPE_LABELS[fb.rpe]}>{athlete ? 'Difficulté' : 'Effort'} {fb.rpe}/10</span>}
       {fb.fatigue != null && <span className={`pill ${fb.fatigue >= 4 ? 'warn' : ''}`}>Forme : {FATIGUE_TEXT[fb.fatigue].toLowerCase()}</span>}
       {fb.mood != null && <span className="pill">Plaisir : {MOOD_TEXT[fb.mood].toLowerCase()}</span>}
       {fb.recovery_fit != null && <span className={`pill ${fb.recovery_fit !== 2 ? 'warn' : ''}`}>Récup {RECOVERY_TEXT[fb.recovery_fit].toLowerCase()}</span>}

@@ -1,6 +1,6 @@
 import {SessionIllustrations} from './SessionIllustrations'
 import type { Session, SessionItem } from '../types'
-import { itemSummary } from '../lib/utils'
+import { itemPlain } from '../lib/plainText'
 import { distanceIn, formatTime, paceSeconds, parseEffortSeconds, parseMeters, vmaPercent } from '../lib/vma'
 import { formatSprint, targetTime } from '../lib/sprint'
 
@@ -42,18 +42,20 @@ function personalPace(it: SessionItem, vma: number): string | null {
 }
 
 /** Affichage en lecture d'une séance (entraîneur et athlètes) */
-export function SessionView({ session, vma, sprintLevel }: { session: Omit<Session, 'updated_at'>; vma?: number | null; sprintLevel?: number | null }) {
+export function SessionView({ session, vma, sprintLevel, athlete = false }: { session: Omit<Session, 'updated_at'>; vma?: number | null; sprintLevel?: number | null; athlete?: boolean }) {
+  const blocks = athlete ? session.blocks.filter((b) => !/^remarques?$/i.test(b.title.trim())) : session.blocks
+  const anyPace = !!vma && blocks.some((b) => b.items.some((it) => personalPace(it, vma)))
   return (
-    <div className="session-view">
+    <div className={`session-view${athlete ? ' session-reading' : ''}`}>
       {(session.objective || session.focus || session.duration_min) && (
         <p className="muted">
           {[session.focus, session.duration_min && `${session.duration_min} min`].filter(Boolean).join(' · ')}
           {session.objective && <><br /><strong>Objectif :</strong> {session.objective}</>}
         </p>
       )}
-      {session.blocks.map((b) => (
+      {blocks.map((b, index) => (
         <section key={b.id} className="block-view">
-          <h3>{b.title}</h3><SessionIllustrations images={b.images}/>
+          <h3>{athlete && <span className="reading-index">{index + 1}</span>}{b.title}</h3><SessionIllustrations images={b.images}/>
           {b.items.length === 0 ? (
             <p className="muted small">—</p>
           ) : (
@@ -61,7 +63,7 @@ export function SessionView({ session, vma, sprintLevel }: { session: Omit<Sessi
               {b.items.map((it) => (
                 <li key={it.id}>
                   <strong>{it.name || 'Exercice'}</strong>
-                  {itemSummary(it) && <span className="item-summary"> {itemSummary(it)}</span>}
+                  {itemPlain(it) && <span className="item-summary">{athlete ? '' : ' '}{itemPlain(it)}</span>}
                   {it.notes && <div className="muted small">{it.notes}</div>}
                   {vma && personalPace(it, vma) && <div className="my-pace">Pour toi : {personalPace(it, vma)}</div>}
                   {sprintLevel && sprintTarget(it, sprintLevel) && <div className="my-pace">Pour toi : {sprintTarget(it, sprintLevel)}</div>}
@@ -71,6 +73,7 @@ export function SessionView({ session, vma, sprintLevel }: { session: Omit<Sessi
           )}
         </section>
       ))}
+      {anyPace && <p className="tiny muted">« Pour toi » : allure calculée avec ta VMA (ta vitesse maximale aérobie, mesurée au dernier test).</p>}
     </div>
   )
 }

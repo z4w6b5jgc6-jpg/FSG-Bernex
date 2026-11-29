@@ -1,6 +1,6 @@
 import readXlsxFile from 'read-excel-file/browser'
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BackLink } from '../../components/BackLink'
 import { Field } from '../../components/ui'
 import { DEFAULT_TESTS } from '../../data/defaults'
@@ -219,6 +219,7 @@ export function MondayImport() {
     <div>
       <BackLink to="/lundi" label="Temps cibles" />
       <h1>Importer un plan à temps cibles</h1>
+      <p className="small muted">Pour un autre programme (Word, Excel sans temps cibles) : <Link to="/seances/import">Importer des séances</Link>.</p>
       <div className="card form">
         <p className="small">
           Choisis ton <b>classeur Excel du lundi</b> (onglets Plan lundi, Cibles, Athlètes) ou le fichier <b>JSON</b> du plan.

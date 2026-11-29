@@ -5,7 +5,9 @@ import { WellnessCheckin } from '../../components/WellnessCheckin'
 import { Icon } from '../../components/Icon'
 import { InstallPrompt } from '../../components/InstallPrompt'
 import { myAssignments } from '../../lib/athlete'
-import { addDays, formatDate, todayISO, itemSummary } from '../../lib/utils'
+import { addDays, formatDate, todayISO } from '../../lib/utils'
+import { itemPlain } from '../../lib/plainText'
+import { useSessionPreviews } from '../../lib/previews'
 import { validDate } from '../../lib/season'
 import { weekMonday } from '../../lib/weeklyReview'
 import { isReleased, releaseAt, releaseText } from '../../lib/release'
@@ -14,6 +16,7 @@ import { unreadByAthlete } from '../../lib/messages'
 /** Accueil athlète : la prochaine séance, ce qu'il reste à faire, ta semaine — dans cet ordre */
 export function AthleteHome() {
   const athlete = useMyAthlete(), { assignments, sessions, session_adjustments, feedback, messages, records, wellness, loading } = useData()
+  const previews = useSessionPreviews()
   const [now, setNow] = useState(Date.now)
   const [checkin, setCheckin] = useState(false)
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(id) }, [])
@@ -27,7 +30,12 @@ export function AthleteHome() {
   const variant = next && session_adjustments.find((v) => v.assignment_id === next.id && v.athlete_id === athlete.id)
   const released = !!next && isReleased(next, undefined, now)
   const program = released && common ? { ...common, ...variant?.content } : undefined
-  const preview = program?.blocks.filter((b) => !/^remarques?$/i.test(b.title.trim())).flatMap((b) => b.items).slice(0, 3) ?? []
+  // aperçu : le corps de la séance plutôt que l'échauffement
+  const parts = program?.blocks.filter((b) => !/^remarques?$/i.test(b.title.trim()) && b.items.length) ?? []
+  const main = parts.find((b) => !/échauffement|echauffement|éducatif|educatif|retour au calme|étirement|etirement/i.test(b.title)) ?? parts[0]
+  const preview = main?.items.slice(0, 3) ?? []
+  const total = parts.reduce((n, b) => n + b.items.length, 0)
+  const info = next ? previews.get(next.id) : undefined
   const pending = mine.filter((a) => a.date < today && a.date >= addDays(today, -14) && !own.some((f) => f.assignment_id === a.id)).slice(-3)
   const checkedIn = wellness.some((w) => w.athlete_id === athlete.id && w.date === today)
   const reply = [...own].filter((f) => f.coach_reply?.trim() && mine.some((a) => a.id === f.assignment_id && a.date <= today)).sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0]
@@ -45,15 +53,17 @@ export function AthleteHome() {
       {next ? (
         <Link to={`/seances/${next.id}`} className="session-hero">
           <span className={`status ${next.date === today ? 'green' : 'grey'}`}>{next.date === today ? 'Aujourd’hui' : formatDate(next.date, { weekday: 'long', day: 'numeric', month: 'short' })}</span>
-          <h2>{program?.title ?? 'Entraînement'}</h2>
-          <p>{[next.time, next.location].filter(Boolean).join(' · ')}</p>
-          {preview.length > 0 && <ul className="hero-preview">{preview.map((i) => <li key={i.id}><b>{i.name}</b>{itemSummary(i) && <small>{itemSummary(i)}</small>}</li>)}</ul>}
+          <h2>{program?.title ?? info?.title ?? 'Entraînement'}</h2>
+          <p>{[next.time, next.location, (program?.focus ?? info?.focus) || '', (program?.duration_min ?? info?.duration_min) ? `${program?.duration_min ?? info?.duration_min} min` : ''].filter(Boolean).join(' · ')}</p>
+          {main && preview.length > 0 && <p className="hero-part">{main.title}</p>}
+          {preview.length > 0 && <ul className="hero-preview">{preview.map((i) => <li key={i.id}><b>{i.name}</b>{itemPlain(i) && <small>{itemPlain(i)}</small>}</li>)}</ul>}
+          {total > preview.length && preview.length > 0 && <p className="tiny">+ {total - preview.length} autre(s) exercice(s) dans la séance complète</p>}
           {variant && released && <p className="tiny">Programme adapté pour toi par ton coach.</p>}
           {!released && <p className="tiny">Programme visible {at ? releaseText(at) : 'bientôt'}.</p>}
           <span className="hero-go">{released ? 'Ouvrir' : 'Voir'} <Icon name="arrowUpRight" size={16} /></span>
         </Link>
       ) : (
-        <div className="card muted">Pas de séance prévue pour l’instant.</div>
+        <div className="card muted">{!athlete.group_id && !mine.length ? 'Ton coach doit encore te placer dans un groupe : tes séances apparaîtront ici ensuite.' : 'Pas de séance prévue pour l’instant.'}</div>
       )}
 
       <section>
