@@ -12,19 +12,43 @@ async function load(path){const b=await rolldown({input:new URL(path,import.meta
 const lib=await load('../src/lib/importArchive.ts'),{api}=await load('../src/api/index.ts')
 const enc=new TextEncoder()
 
-test('le ZIP contient les fichiers Word et Excel d’origine et le texte de chaque import',async()=>{
+test('le ZIP contient les fichiers d’origine, et une version reconstituée quand l’original manque',async()=>{
  const items=[
   {id:'1',filename:'Plan novembre.docx',source_text:'Lundi 2 novembre',imported_count:3,updated_count:0,created_at:'2026-11-02T10:00:00Z',file_path:'club/a.docx'},
   {id:'2',filename:'Plan novembre.docx',source_text:'Version 2',imported_count:0,updated_count:3,created_at:'2026-11-02T18:00:00Z',file_path:'club/b.docx'},
-  {id:'3',filename:'Texte collé',source_text:'Mercredi',imported_count:1,updated_count:0,created_at:'2026-10-20T08:00:00Z',file_path:null},
-  {id:'4',filename:'Lundi.xlsx',source_text:'',imported_count:2,updated_count:0,created_at:'2026-11-03T08:00:00Z',file_path:'club/perdu.xlsx'},
+  {id:'3',filename:'Programme octobre.docx',source_text:'Mercredi 21 octobre\n• Gainage 3 x 30 s',imported_count:1,updated_count:0,created_at:'2026-10-20T08:00:00Z',file_path:null},
+  {id:'4',filename:'Lundi.xlsx',source_text:'## Onglet « Plan »\nDate | Objectif\n02.11 | Vitesse',imported_count:2,updated_count:0,created_at:'2026-11-03T08:00:00Z',file_path:'club/perdu.xlsx'},
  ]
  const {files,missing}=await lib.importZipEntries(items,async path=>{if(path.includes('perdu'))throw new Error('absent');return enc.encode('original:'+path)})
- assert.deepEqual(Object.keys(files).sort(),['2026-11-02_Plan novembre (2).docx','2026-11-02_Plan novembre.docx','textes-extraits/2026-10-20_Texte collé.txt','textes-extraits/2026-11-02_Plan novembre (2).txt','textes-extraits/2026-11-02_Plan novembre.txt'])
+ assert.deepEqual(Object.keys(files).sort(),['2026-10-20_Programme octobre (reconstitué).docx','2026-11-02_Plan novembre (2).docx','2026-11-02_Plan novembre.docx','2026-11-03_Lundi (reconstitué).xlsx'])
  assert.equal(strFromU8(files['2026-11-02_Plan novembre.docx']),'original:club/a.docx') // le premier import garde le nom sans suffixe
  assert.deepEqual(missing,['Lundi.xlsx'])
- const zip=unzipSync(zipSync(files));assert.equal(strFromU8(zip['textes-extraits/2026-10-20_Texte collé.txt']),'Mercredi')
+ assert.ok(unzipSync(zipSync(files))['2026-10-20_Programme octobre (reconstitué).docx'])
 })
+
+test('Excel reconstitué : un onglet par feuille importée, une colonne par cellule',async()=>{
+ const text='## Onglet « Novembre »\nDate | Cycle | Échauffement\n02.11.2026 | 1 | 15 min footing\n09.11.2026 | 1\n16.11.2026 | 2 |  | Gammes\n## Onglet « Décembre »\nDate | Objectif\n07.12.2026 | Force'
+ const shape=lib.sourceShape(text)
+ assert.equal(shape.kind,'sheets');assert.deepEqual(shape.sheets.map(s=>s.name),['Novembre','Décembre'])
+ assert.deepEqual(shape.sheets[0].rows[2],['09.11.2026','1','','']) // lignes complétées : tableau rectangulaire
+ assert.deepEqual(shape.sheets[0].rows[3],['16.11.2026','2','','Gammes']) // cellule vide au milieu conservée
+ const f=lib.rebuildSource({filename:'Plan.xlsx',source_text:text});assert.equal(f.name,'Plan (reconstitué).xlsx')
+ const zip=unzipSync(new Uint8Array(await f.blob.arrayBuffer()))
+ assert.match(strFromU8(zip['xl/workbook.xml']),/name="Novembre".*name="Décembre"/)
+ assert.match(strFromU8(zip['xl/worksheets/sheet1.xml']),/15 min footing/)
+})
+
+test('Word reconstitué : titres de jour en gras, puces conservées, document valide',async()=>{
+ const text='Mercredi 28 octobre 2026\nÉchauffement 4 tours\n• Talon-fesses 4 x 30m\n• Skipping 4 x 30m\nJeudi 29 octobre\nRepos & étirements <légers>'
+ const shape=lib.sourceShape(text)
+ assert.equal(shape.kind,'lines')
+ assert.deepEqual(shape.lines.map(l=>[l.heading,l.bullet]),[[true,false],[true,false],[false,true],[false,true],[true,false],[false,false]])
+ const f=lib.rebuildSource({filename:'Programme.docx',source_text:text});assert.equal(f.name,'Programme (reconstitué).docx')
+ const doc=strFromU8(unzipSync(new Uint8Array(await f.blob.arrayBuffer()))['word/document.xml'])
+ assert.match(doc,/<w:b\/>.*Mercredi 28 octobre 2026/);assert.match(doc,/Repos &amp; étirements &lt;légers&gt;/);assert.match(doc,/•\tSkipping/)
+})
+
+test('plan JSON (Temps cibles) : remis en forme',()=>{const f=lib.rebuildSource({filename:'plan.json',source_text:'{"saison":"2026","athletes":[]}'});assert.equal(f.label,'JSON');assert.equal(f.name,'plan (reconstitué).json')})
 
 test('import : le fichier d’origine est conservé et référencé dans l’historique',async()=>{
  const saved=[];const save=async(_t,row)=>{saved.push(row);return {id:'x',...row}}
