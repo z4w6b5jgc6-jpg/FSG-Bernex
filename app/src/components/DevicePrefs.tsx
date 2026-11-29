@@ -3,6 +3,7 @@ import { disableLock, enableLock, lockEnabled, lockSupported } from '../lib/lock
 import { setThemePref, themePref, type ThemePref } from '../lib/theme'
 import { APP_ICONS, appIcon, setAppIcon, usePrefsVersion } from '../lib/prefs'
 import { errorMessage } from '../lib/utils'
+import { setRecovering } from '../lib/passwordRecovery'
 
 const THEMES: { v: ThemePref; label: string }[] = [
   { v: 'auto', label: 'Comme le téléphone' },
@@ -59,6 +60,10 @@ export function DevicePrefs({ email }: { email: string }) {
           <button type="button" className={`btn small ${lock ? '' : 'primary'}`} onClick={toggleLock}>{lock ? 'Désactiver' : 'Activer'}</button>
         </div>
       )}
+      <div className="row between gap">
+        <span className="small"><b>Mot de passe</b><br /><span className="tiny muted">À utiliser aussi pour te connecter sur un autre appareil.</span></span>
+        <button type="button" className="btn small" onClick={() => setRecovering(true)}>Changer</button>
+      </div>
       {err && <div className="alert warn small">{err}</div>}
     </section>
   )

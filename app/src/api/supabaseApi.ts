@@ -1,4 +1,5 @@
 import { blockExternalAI } from '../lib/privacy'
+import { detectRecoveryLink, setRecovering } from '../lib/passwordRecovery'
 import { createClient } from '@supabase/supabase-js'
 import type { ClubInfo, Me, TableName } from '../types'
 import type { Api, Draft, Row } from './types'
@@ -34,6 +35,7 @@ function fail(message: string): never {
 }
 
 export function createSupabaseApi(url: string, key: string): Api {
+  detectRecoveryLink() // avant que Supabase n'efface l'adresse du lien reçu par email
   const sb = createClient(url, key)
 
   const check = <T,>(res: { data: T; error: { message: string } | null }): T => {
@@ -65,7 +67,8 @@ export function createSupabaseApi(url: string, key: string): Api {
     },
     onAuthChange(cb) {
       const { data } = sb.auth.onAuthStateChange((event) => {
-        if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') cb()
+        if (event === 'PASSWORD_RECOVERY') setRecovering(true)
+        if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED' || event === 'PASSWORD_RECOVERY') cb()
       })
       return () => data.subscription.unsubscribe()
     },
@@ -82,6 +85,13 @@ export function createSupabaseApi(url: string, key: string): Api {
     },
     async signOut() {
       await sb.auth.signOut()
+    },
+    async updatePassword(password) {
+      const { error } = await sb.auth.updateUser({ password })
+      if (!error) return
+      if (/should be different|same/i.test(error.message)) throw new Error('Choisis un mot de passe différent de l’ancien.')
+      if (/at least|weak|short/i.test(error.message)) throw new Error('Mot de passe trop court ou trop simple : au moins 8 caractères, avec lettres et chiffres.')
+      fail(error.message)
     },
     async resetPassword(email) {
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split('#')[0] })
